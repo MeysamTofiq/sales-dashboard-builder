@@ -81,3 +81,13 @@ python -m PyInstaller --noconfirm SalesDashboard.spec
 ```
 
 > ⚠️ Confidential sales data (Excel/PDF/generated dashboards) is **not** included in this repository.
+
+---
+
+## ⬇️ دانلود نسخه اجرایی ویندوز (بدون نصب)
+
+فایل EXE آماده را از [بخش Releases](https://github.com/MeysamTofiq/sales-dashboard-builder/releases/latest) دانلود کنید — بدون نیاز به نصب پایتون یا هیچ پیش‌نیازی.
+
+## ⬇️ Download the ready-to-run EXE
+
+Grab the standalone Windows executable from [Releases](https://github.com/MeysamTofiq/sales-dashboard-builder/releases/latest) — no Python installation required.
