@@ -1,0 +1,17 @@
+# داده محرمانه — هرگز آپلود نشود
+*.xlsx
+*.xls
+*.xlsm
+*.pdf
+*.html
+*.json
+dashboard_data.json
+
+# بیلد
+build/
+dist/
+__pycache__/
+*.pyc
+
+# سیستم
+Thumbs.db
