@@ -29,8 +29,8 @@ from app_theme import (
 )
 from app_widgets import BusyOverlay, DropZone, MappingRow, MonthRow, StepItem, badge
 
-APP_NAME = 'داشبوردساز فروش'
-APP_VERSION = '۱.۰'
+APP_NAME = 'داشبوردساز فروش — نسخه ۲'
+APP_VERSION = '۲.۰'
 M_COL = ['#2ec4b6', '#4cc9f0', '#ff8a3d', '#ffd166', '#9d8cff', '#3ddc97',
          '#ff6b9d', '#8fb2c6', '#f4a261', '#90be6d', '#b388eb', '#48cae4']
 
@@ -145,7 +145,7 @@ class MainWindow(QMainWindow):
         self.setMinimumSize(1040, 700)
         self.setLayoutDirection(Qt.RightToLeft)
 
-        self.settings = QSettings('Hubridy', 'SalesDashboardBuilder')
+        self.settings = QSettings('Hubridy', 'SalesDashboardBuilderV2')
         self.path: str | None = None
         self.sheets: list[str] = []
         self.sheet: str | None = None
@@ -749,6 +749,18 @@ class MainWindow(QMainWindow):
         ol = QVBoxLayout(out_card)
         ol.setContentsMargins(18, 14, 18, 14)
         ol.setSpacing(8)
+        interval_row = QHBoxLayout()
+        interval_row.addWidget(QLabel('بازه نمودارها و فیلتر گزارش'))
+        self.interval_combo = QComboBox()
+        self.interval_combo.addItem('ماهانه', 'monthly')
+        self.interval_combo.addItem('هفتگی (شنبه تا جمعه)', 'weekly')
+        self.interval_combo.addItem('۱۰روزه (۱–۱۰، ۱۱–۲۰، ۲۱ تا پایان ماه)', 'ten_day')
+        interval_row.addWidget(self.interval_combo, 1)
+        ol.addLayout(interval_row)
+        interval_hint = QLabel('هفتگی و ۱۰روزه به تاریخ معتبر همه فاکتورها نیاز دارند. فقط ماه‌های انتخاب‌شده در گزارش محاسبه می‌شوند؛ بازه‌های بدون تراکنش نیز نمایش داده می‌شوند.')
+        interval_hint.setWordWrap(True)
+        interval_hint.setStyleSheet(f'color: {MUT}; font-size: 10.8px;')
+        ol.addWidget(interval_hint)
         oh = QHBoxLayout()
         oh.addWidget(icon_badge('folder', TEAL, 36, 18))
         ot = QLabel('محل ذخیره گزارش')
@@ -1167,8 +1179,8 @@ class MainWindow(QMainWindow):
             return
         if not self.out_edit.text().strip():
             stem = Path(self.path).stem if self.path else 'sales'
-            out = Path(self.path).parent / f'{stem}-dashboard.html' if self.path else \
-                Path.home() / 'Documents' / 'sales-dashboard.html'
+            out = Path(self.path).parent / f'{stem}-dashboard-v2.html' if self.path else \
+                Path.home() / 'Documents' / 'sales-dashboard-v2.html'
             self.out_edit.setText(str(out))
         self._fill_generate_summary()
         self.result_card.setVisible(False)
@@ -1220,6 +1232,7 @@ class MainWindow(QMainWindow):
             'amount_mode': self.amount_combo.currentData(),
             'business_model': self.business_combo.currentData(),
             'purchase_cycle_months': self.cycle_combo.currentData(),
+            'report_interval': self.interval_combo.currentData(),
             'excluded_visitors': list(self.excluded_visitors),
             'title': self.title_edit.text().strip(),
             'source': Path(self.path).name if self.path else 'فایل اکسل',
@@ -1286,7 +1299,7 @@ class MainWindow(QMainWindow):
         self.folder_btn.setVisible(True)
         mb = size / (1024 * 1024)
         self.result_sub.setText(
-            f'{Path(path).name}  ·  {mb:,.1f} مگابایت  ·  {len(meta["months"])} ماه  ·  '
+            f'{Path(path).name}  ·  {mb:,.1f} مگابایت  ·  {len(meta["months"])} بازه {meta.get("interval_label", "ماهانه")}  ·  '
             f'{meta["rows"]:,} ردیف')
         self._status('گزارش آماده است: ' + path)
         self._go(3)
@@ -1392,7 +1405,9 @@ class MainWindow(QMainWindow):
             '<b>۳.</b> اگر مبلغ فایل «قیمت واحد» است، گزینه «قیمت واحد × تعداد» را انتخاب کنید. '
             'اگر مبالغ ریالی‌اند، تبدیل خودکار به تومان فعال بماند.<br>'
             '<b>۴.</b> ترتیب ماه‌ها را بررسی کنید و ماه‌های خارج از گزارش را بردارید.<br>'
-            '<b>۵.</b> «ساخت داشبورد» را بزنید. فایل HTML مستقل ساخته می‌شود و بدون اینترنت باز می‌شود.'
+            '<b>۵.</b> در صفحه ساخت بازه ماهانه، هفتگی یا ۱۰روزه را انتخاب کنید. '
+            'برای هفتگی و ۱۰روزه، تاریخ معتبر شامل سال، ماه و روز لازم است. '
+            '«ساخت داشبورد» را بزنید. فایل HTML مستقل ساخته می‌شود و بدون اینترنت باز می‌شود.'
             '</div>')
 
     def _apply_icon(self):

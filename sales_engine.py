@@ -13,7 +13,7 @@ import html
 import math
 import re
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import Any
 
 import pandas as pd
@@ -273,11 +273,17 @@ def parse_date(v: Any) -> ParsedDate | None:
     # نام ماه داخل متن
     for i, name in enumerate(MONTH_NAMES):
         if name in s:
-            dm = re.search(r'(\d{1,2})', s.replace(name, ' '))
-            day = int(dm.group(1)) if dm else 15
             ym = re.search(r'(1[23-4]\d{2})', s)
             year = int(ym.group(1)) if ym else None
-            return ParsedDate(f'{name} {day:02d}', max(1, min(day, 30)), name, year)
+            remainder = s.replace(name, ' ')
+            if ym:
+                remainder = remainder.replace(ym.group(1), '')
+            dm = re.search(r'\b(\d{1,2})\b', remainder)
+            if not dm or not 1 <= int(dm.group(1)) <= 31:
+                return None
+            day = int(dm.group(1))
+            label = f'{year:04d}/{i+1:02d}/{day:02d}' if year else f'{name} {day:02d}'
+            return ParsedDate(label, day, name, year)
     # فقط ماه و روز بدون سال
     m = re.fullmatch(r'(\d{1,2})/(\d{1,2})', s)
     if m:
@@ -339,6 +345,69 @@ class Prepared:
     source_rows: int = 0
     mapped_fields: list[str] = field(default_factory=list)
     missing_invoice_rows: int = 0
+
+
+def calendar_date(parsed: ParsedDate | None) -> date | None:
+    if parsed is None or parsed.year is None or parsed.month not in MONTH_INDEX:
+        return None
+    if jdatetime is None:
+        return None
+    try:
+        return jdatetime.date(parsed.year, MONTH_INDEX[parsed.month], parsed.day).togregorian()
+    except ValueError:
+        return None
+
+
+def date_label(value: date) -> str:
+    year, month, day = _gregorian_to_jalali(value)
+    return f'{year:04d}/{month:02d}/{day:02d}'
+
+
+def calendar_periods(df: pd.DataFrame, interval: str,
+                     month_dates: list[date]) -> tuple[pd.DataFrame, list[dict], list[str]]:
+    """Keep calendar boundaries and empty periods; never infer dates from month totals."""
+    if df['calendar_date'].isna().any():
+        raise ValueError('برای بازه هفتگی یا ۱۰روزه، همه ردیف‌های انتخابی باید تاریخ معتبر شامل سال، ماه و روز داشته باشند. ستون تاریخ را نگاشت و اصلاح کنید یا بازه ماهانه را انتخاب کنید.')
+    if not df['date_matches_month'].all():
+        raise ValueError('ماه بعضی ردیف‌ها با تاریخ فاکتور مطابقت ندارد؛ پیش از ساخت گزارش هفتگی یا ۱۰روزه، نگاشت ماه و تاریخ را اصلاح کنید.')
+    selected_months = sorted({(p.year, p.month) for p in
+                              (jdatetime.date.fromgregorian(date=d) for d in month_dates)})
+    ranges = []
+    for year, month in selected_months:
+        start = jdatetime.date(year, month, 1).togregorian()
+        next_year, next_month = (year + 1, 1) if month == 12 else (year, month + 1)
+        end = jdatetime.date(next_year, next_month, 1).togregorian() - timedelta(days=1)
+        ranges.append((start, end))
+    origin = ranges[0][0]
+    selected_days = {start + timedelta(days=i) for start, end in ranges
+                     for i in range((end - start).days + 1)}
+    bounds = set()
+    if interval == 'weekly':
+        for value in selected_days:
+            start = value - timedelta(days=(value.weekday() - 5) % 7)
+            bounds.add((start, start + timedelta(days=6)))
+    else:
+        for start, end in ranges:
+            bounds.update((start + timedelta(days=offset), min(start + timedelta(days=offset + 9), end))
+                          for offset in (0, 10))
+            bounds.add((start + timedelta(days=20), end))
+    periods, lookup = [], {}
+    for index, (start, end) in enumerate(sorted(bounds)):
+        label = f'{date_label(start)} تا {date_label(end)}'
+        periods.append({'label': label, 'start': date_label(start), 'end': date_label(end),
+                        'start_day': (start - origin).days + 1,
+                        'end_day': (end - origin).days + 1,
+                        'days': (end - start).days + 1,
+                        'selected_days': sum(start <= d <= end for d in selected_days)})
+        for offset in range((end - start).days + 1):
+            lookup[start + timedelta(days=offset)] = index
+    df = df.copy()
+    df['mi'] = df['calendar_date'].map(lookup)
+    df['month'] = df['mi'].map(lambda index: periods[index]['label'])
+    df['dseq'] = df['calendar_date'].map(lambda value: (value - origin).days + 1)
+    labels = [''] + [date_label(origin + timedelta(days=i))
+                     for i in range((ranges[-1][1] - origin).days + 1)]
+    return df, periods, labels
 
 
 def prepare(df_raw: pd.DataFrame, mapping: dict[str, str | None],
@@ -438,7 +507,7 @@ def prepare(df_raw: pd.DataFrame, mapping: dict[str, str | None],
     for i in range(n):
         p = parsed_dates[i] if i < len(parsed_dates) else None
         if p:
-            days.append(max(1, min(p.day, 30)))
+            days.append(max(1, min(p.day, 31)))
             date_labels.append(p.label)
         else:
             # بدون تاریخ: روز وسط ماه، برای اینکه روند هفتگی حداقل یک نقطه در ماه داشته باشد
@@ -487,6 +556,9 @@ def prepare(df_raw: pd.DataFrame, mapping: dict[str, str | None],
         'month': month_labels,
         'date_label': date_labels,
         'day': days,
+        'calendar_date': [calendar_date(p) for p in parsed_dates] if parsed_dates else [None] * n,
+        'date_matches_month': [bool(p and normalize_month(month_labels[i]) == p.month)
+                               for i, p in enumerate(parsed_dates)] if parsed_dates else [False] * n,
         'gross': gross.astype(float).values,
         'disc': disc.astype(float).values,
     })
@@ -522,6 +594,9 @@ def prepare(df_raw: pd.DataFrame, mapping: dict[str, str | None],
 def build_dashboard(prepared: Prepared, months_order: list[str],
                     options: dict[str, Any] | None = None) -> dict[str, Any]:
     options = options or {}
+    interval = options.get('report_interval', 'monthly')
+    if interval not in ('monthly', 'weekly', 'ten_day'):
+        raise ValueError('بازه گزارش معتبر نیست.')
     months = [m for m in months_order if m in prepared.months]
     if not months:
         months = prepared.months[:]
@@ -533,15 +608,27 @@ def build_dashboard(prepared: Prepared, months_order: list[str],
     if df.empty:
         raise ValueError('در ماه‌های انتخاب‌شده هیچ ردیفی وجود ندارد.')
 
+    month_dates = df.loc[df['date_matches_month'], 'calendar_date'].dropna().tolist()
+
     excluded_visitors = [v for v in options.get('excluded_visitors', []) if v]
     if excluded_visitors:
         df = df[~df['visitor'].isin(excluded_visitors)].copy()
     if df.empty:
         raise ValueError('پس از حذف کارشناسان انتخاب‌شده، داده‌ای باقی نماند.')
 
-    df['mi'] = df['month'].map(midx)
-    df['dseq'] = df['mi'] * 30 + df['day']
-    df = df.sort_values(['mi', 'day']).reset_index(drop=True)
+    source_months = months[:]
+    periods = []
+    calendar_labels = None
+    if interval == 'monthly':
+        df['mi'] = df['month'].map(midx)
+        df['dseq'] = df['mi'] * 32 + df['day']
+        periods = [{'label': month, 'start_day': i * 32 + 1, 'end_day': i * 32 + 31}
+                   for i, month in enumerate(months)]
+    else:
+        df, periods, calendar_labels = calendar_periods(df, interval, month_dates)
+        months = [period['label'] for period in periods]
+        midx = {month: i for i, month in enumerate(months)}
+    df = df.sort_values(['mi', 'dseq']).reset_index(drop=True)
 
     visitors = (df.groupby('visitor')['net'].sum().sort_values(ascending=False).index.tolist())
     visitors = [str(v) for v in visitors]
@@ -709,6 +796,8 @@ def build_dashboard(prepared: Prepared, months_order: list[str],
         return provinces, cities
 
     def daily(g: pd.DataFrame) -> list[dict]:
+        if g.empty:
+            return []
         lo, hi = int(g['dseq'].min()), int(g['dseq'].max())
         s = g.groupby('dseq').agg(net=('net', 'sum'), units=('units', 'sum'))
         label = g.groupby('dseq')['date_label'].first()
@@ -753,11 +842,11 @@ def build_dashboard(prepared: Prepared, months_order: list[str],
         else:
             active_label = f'فعال — آخرین خرید در {months[active_start]} تا {months[last-1]}'
         if active_start == 1:
-            risk_label = f'در خطر — فقط {months[0]} خرید کرده'
+            risk_label = f'قدیمی‌تر — فقط {months[0]} خرید کرده'
         elif active_start > 1:
-            risk_label = f'در خطر — آخرین خرید پیش از {months[active_start]}'
+            risk_label = f'قدیمی‌تر — آخرین خرید پیش از {months[active_start]}'
         else:
-            risk_label = 'در خطر — آخرین خرید قدیمی‌تر'
+            risk_label = 'قدیمی‌تر — آخرین خرید در بازه‌های قبل'
         return [
             (f'تازه — آخرین خرید در {months[last]}', lambda m: m == last),
             (active_label, lambda m: active_start <= m <= last - 1),
@@ -784,9 +873,9 @@ def build_dashboard(prepared: Prepared, months_order: list[str],
         {'label': f'خریداران {months[0]}', 'value': len(cohort),
          'note': 'کوهورت آغاز دوره؛ مبنا اندازه‌گیری ماندگاری'},
         {'label': 'بازگشتی‌ها', 'value': len(returned),
-         'note': f'از کوهورت {months[0]}، در ماه‌های بعد دوباره خرید کرده‌اند'},
-        {'label': f'وفاداران {fa_num(len(months))}ماهه', 'value': len(loyal),
-         'note': 'در همه ماه‌های دوره خرید کرده‌اند (زیرمجموعه مرحله قبل)'},
+         'note': f'از کوهورت {months[0]}، در بازه‌های بعد دوباره خرید کرده‌اند'},
+        {'label': f'حاضر در همه {fa_num(len(months))} بازه', 'value': len(loyal),
+         'note': 'در همه بازه‌های گزارش خرید کرده‌اند؛ وفاداری قطعی نیست'},
     ]
 
     # ---------- روند ماهانه ----------
@@ -860,7 +949,7 @@ def build_dashboard(prepared: Prepared, months_order: list[str],
 
     daymap = df.groupby('dseq')['date_label'].first().to_dict()
     max_dseq = int(df['dseq'].max())
-    days_arr = [''] * (max_dseq + 1)
+    days_arr = calendar_labels or [''] * (max_dseq + 1)
     for day_index, label in daymap.items():
         days_arr[int(day_index)] = str(label)
 
@@ -934,6 +1023,9 @@ def build_dashboard(prepared: Prepared, months_order: list[str],
     week_facts = [[int(w), str(v), str(c), int(round(n))] for (w, v, c), n in wf.items()]
     week_count = int(df['week'].max()) + 1
     week_month = [min(len(months) - 1, (w * 7 + 3) // 30) for w in range(week_count)]
+    period_facts = [[int(index), str(visitor), str(city), float(net)]
+                    for (index, visitor, city), net in
+                    df.groupby(['mi', 'visitor', 'city'])['net'].sum().items()]
 
     # ---------- داده خام فشرده ----------
     prod_list = sorted(df['product'].astype(str).unique())
@@ -1007,9 +1099,9 @@ def build_dashboard(prepared: Prepared, months_order: list[str],
         y = prepared.date_span[0][:4]
         if y.isdigit() and not any(y in str(m) for m in months):
             year_suffix = ' ' + y.translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
-    default_title = (f'داشبورد فروش و بازاریابی — {months[0]} تا {months[-1]}{year_suffix}'
-                     if len(months) > 1 else
-                     f'داشبورد فروش و بازاریابی — {months[0]}{year_suffix}')
+    default_title = (f'داشبورد فروش و بازاریابی — {source_months[0]} تا {source_months[-1]}{year_suffix}'
+                     if len(source_months) > 1 else
+                     f'داشبورد فروش و بازاریابی — {source_months[0]}{year_suffix}')
     title = options.get('title') or default_title
 
     src_name = html.escape(str(source))
@@ -1027,6 +1119,15 @@ def build_dashboard(prepared: Prepared, months_order: list[str],
         excl_txt
     )
 
+    interval_label = {'monthly': 'ماهانه', 'weekly': 'هفتگی', 'ten_day': '۱۰روزه'}[interval]
+    note += f' بازه گزارش: {interval_label}.'
+    if interval != 'monthly':
+        note += (' هفته از شنبه تا جمعه است؛ بازه‌های ۱۰روزه، روزهای ۱–۱۰، ۱۱–۲۰ و ۲۱ تا پایان ماه‌اند.'
+                 ' فقط داده ماه‌های انتخاب‌شده محاسبه می‌شود؛ هفته‌های مرزی ممکن است پوشش ناقص داشته باشند.'
+                 ' صفر در یک بازه یعنی تراکنشی در فایل دیده نشده است، نه اثبات نبود تقاضا.'
+                 ' مقایسه درصدی خام، تفاوت طول بازه و تعداد روزهای کاری را تعدیل نمی‌کند.'
+                 ' تحلیل‌های وابسته به چرخه ماهانه فقط در گزارش ماهانه فعال می‌شوند.')
+
     business_model = options.get('business_model', 'general')
     if business_model not in ('general', 'recurring', 'project'):
         raise ValueError('مدل کسب‌وکار معتبر نیست.')
@@ -1042,7 +1143,7 @@ def build_dashboard(prepared: Prepared, months_order: list[str],
         if not year and prepared.date_span:
             year = int(prepared.date_span[0][:4])
         month_ordinals.append(year * 12 + number - 1 if number else None)
-    consecutive_months = all(
+    consecutive_months = interval == 'monthly' and all(
         left is not None and right is not None and right - left == 1
         for left, right in zip(month_ordinals, month_ordinals[1:]))
 
@@ -1059,6 +1160,11 @@ def build_dashboard(prepared: Prepared, months_order: list[str],
         'rows': int(len(df)),
         'period': period,
         'months': months,
+        'source_months': source_months,
+        'report_interval': interval,
+        'interval_label': interval_label,
+        'periods': periods,
+        'day_stride': 32,
         'total_customers': total_customers,
         'products_count': int(df['product_code'].nunique()),
         'invoices_total': int(df['invoice'].nunique()),
@@ -1082,6 +1188,7 @@ def build_dashboard(prepared: Prepared, months_order: list[str],
         'customers': customers,
         'compare': compare,
         'weekFacts': week_facts,
+        'periodFacts': period_facts,
         'weekMonth': week_month,
         'weekCount': week_count,
         'raw': raw_rows,

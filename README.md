@@ -1,17 +1,29 @@
 # داشبوردساز فروش
 
+## تصاویر محیط برنامه | Screenshots
+
+پنجرهٔ واقعی نسخهٔ به‌روز برنامه، پیش از بارگذاری فایل فروش؛ اطلاعات مشتریان و فروش واقعی در تصویر نیست.
+
+Actual updated application window before loading a sales workbook; no real sales or customer records are shown.
+
+![محیط داشبوردساز فروش — Sales Dashboard Builder interface](docs/screenshots/main.png)
+
 برنامه دسکتاپ فارسی و راست‌به‌چپ با PyQt5 برای تبدیل اکسل فروش به داشبورد HTML مستقل.
 
 ## اجرای نسخه آماده
 
-فایل `dist/SalesDashboard.exe` را اجرا کنید. نصب Python لازم نیست. قالب گزارش، فونت فارسی و آیکون در خود فایل اجرایی قرار دارند.
+نسخهٔ ۲: فایل `dist/SalesDashboard-v2.exe` را اجرا کنید. نسخهٔ قبلی در `dist/SalesDashboard.exe` حفظ می‌شود. نصب Python لازم نیست. قالب گزارش، فونت فارسی و آیکون در خود فایل اجرایی قرار دارند.
 
 1. فایل اکسل (`xlsx`، `xls` یا `xlsm`) و شیت فروش را انتخاب کنید.
 2. ستون‌های کارشناس، مشتری، شماره فاکتور، کالا، مبلغ، تعداد و ماه را نگاشت کنید. اگر تاریخ دارید، ماه می‌تواند از تاریخ استخراج شود.
 3. معنی ستون مبلغ را مشخص کنید: **مبلغ کل ردیف** یا **قیمت واحد × تعداد**. واحد پول ریال یا تومان قابل انتخاب است؛ گزارش به تومان نمایش داده می‌شود.
 4. در صورت نیاز کارشناسانی را از گزارش کنار بگذارید. برای بازتولید گزارش قبلی، این چهار نفر را در بخش «کارشناسان حذف‌شده» انتخاب کنید: مدیریت-آقای محسنی، محمدجان زاده، دفتر مرکزی و ابوالفضل محسنی.
 5. ماه‌ها را انتخاب و مرتب کنید. تعداد ماه‌ها محدود به سه ماه نیست.
-6. مسیر مقصد را تعیین کرده و **ساخت داشبورد** را بزنید.
+6. در صفحهٔ ساخت، بازهٔ **ماهانه، هفتگی یا ۱۰روزه** را انتخاب کنید، مسیر مقصد را تعیین کرده و **ساخت داشبورد** را بزنید. نام پیش‌فرض خروجی نسخهٔ ۲ به `-dashboard-v2.html` ختم می‌شود.
+
+بازهٔ انتخابی در فیلترهای بالای گزارش، روند فروش و مناطق و نمودار و جزئیات خرید مشتریان اعمال می‌شود. هفته از شنبه تا جمعه است و می‌تواند از مرز ماه عبور کند. بازه‌های ۱۰روزه روزهای ۱–۱۰، ۱۱–۲۰ و ۲۱ تا پایان ماه هستند؛ بازهٔ آخر ممکن است ۹، ۱۰ یا ۱۱ روز داشته باشد. فقط دادهٔ ماه‌های انتخاب‌شده محاسبه می‌شود؛ هفته‌های مرزی می‌توانند پوشش ناقص داشته باشند. بازه‌های بدون تراکنش با صفر نمایش داده می‌شوند؛ درصد تغییر خام، تفاوت روزهای کاری یا طول بازه را تعدیل نمی‌کند.
+
+برای هفتگی و ۱۰روزه، تمام ردیف‌های انتخابی باید تاریخ معتبر شامل سال، ماه و روز و سازگار با ستون ماه داشته باشند. تاریخ شمسی، میلادی و تاریخ واقعی اکسل پشتیبانی می‌شود. تحلیل‌های مبتنی بر چرخهٔ خرید ماهانه فقط در حالت ماهانه فعال‌اند تا تعداد هفته یا دهه به‌عنوان تعداد ماه تفسیر نشود. انتخاب ماه‌ها در مرحلهٔ قبل، دامنهٔ ورودی گزارش را تعیین می‌کند.
 
 ### مدل خرید و ستون‌های تکمیلی
 
@@ -21,7 +33,7 @@
 
 هر ردیف اکسل باید یک قلم فاکتور باشد و سطر اول سرستون‌ها باشد. فاکتور یکتا با ترکیب مشتری و شماره فاکتور شناسایی می‌شود. بدون کد مشتری، نام مشتری شناسه اوست.
 
-بدون تاریخ، زمان دقیق خرید قابل استنتاج نیست؛ نقاط زمانی در میانه ماه قرار می‌گیرند. در این حالت روند ماهانه قابل استفاده است، اما روند هفتگی جزئیات واقعی روز خرید را نشان نمی‌دهد.
+بدون تاریخ، فقط گزارش ماهانه قابل ساخت است؛ نقاط تاریخچهٔ روزانه در میانهٔ ماه قرار می‌گیرند و تاریخ دقیق خرید نیستند. برنامه برای ساخت گزارش هفتگی یا ۱۰روزه با تاریخ ناقص یا نامعتبر پیام خطا نمایش می‌دهد.
 
 ## خروجی
 
@@ -36,6 +48,8 @@ HTML شامل شاخص‌های فروش، فیلتر کارشناس، روند 
 ## توسعه و ساخت
 
 Python 3.13 روی ویندوز:
+
+برای ساخت EXE از محیط مجازی تمیز و وابستگی‌های همین فایل استفاده کنید تا بسته‌های اختیاری و نامرتبط محیط اصلی وارد خروجی نشوند.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -52,14 +66,14 @@ python -m PyInstaller --noconfirm SalesDashboard.spec
 
 ## Overview (English)
 
-A Persian, right-to-left **desktop app (PyQt5)** that turns a raw **Excel sales file** into a **standalone HTML dashboard** with charts, trends and deep sales analysis. Built for **distribution companies** — a ready `dist/SalesDashboard.exe` is included, no Python installation required.
+A Persian, right-to-left **desktop app (PyQt5)** that turns a raw **Excel sales file** into a **standalone HTML dashboard** with charts, trends and deep sales analysis. Version 2 is `dist/SalesDashboard-v2.exe`; the previous `dist/SalesDashboard.exe` is preserved. No Python installation is required.
 
 ### Workflow
 
 1. Pick your Excel file (`xlsx` / `xls` / `xlsm`) and the sales sheet
 2. Map columns: expert, customer, invoice no., product, amount, quantity, month (or extract from date)
 3. Choose amount semantics (row total vs unit price × qty), currency (Rial/Toman)
-4. Optionally exclude specific experts, order months, set destination — then **Build Dashboard**
+4. Optionally exclude specific experts, order months, choose monthly / calendar weekly / ten-day periods on the build page, set destination — then **Build Dashboard**
 
 ### Output
 

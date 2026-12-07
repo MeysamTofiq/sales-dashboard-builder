@@ -40,6 +40,74 @@ def payload(path):
 
 
 class EngineTests(unittest.TestCase):
+    def dated_frame(self, dates):
+        frame = pd.concat([sample_frame().iloc[:1]] * len(dates), ignore_index=True)
+        frame['Invoice'] = range(1, len(dates) + 1)
+        frame['Date'] = dates
+        return engine.prepare(frame, dict(MAPPING, month=None, date='Date'), {'currency': 'toman'})
+
+    def test_ten_day_calendar_boundaries_and_day_31(self):
+        prep = self.dated_frame([f'1405/01/{day:02d}' for day in (1, 10, 11, 20, 21, 30, 31)])
+        data = engine.build_dashboard(prep, prep.months, {'report_interval': 'ten_day'})
+        self.assertEqual([row['invoices'] for row in data['monthly']], [2, 2, 3])
+        self.assertEqual(data['meta']['periods'][-1]['end'], '1405/01/31')
+        self.assertEqual(data['meta']['periods'][-1]['days'], 11)
+        self.assertAlmostEqual(sum(row['net'] for row in data['monthly']), data['scopes']['all::all']['net'])
+        self.assertFalse(data['meta']['consecutive_months'])
+        self.assertEqual(len(data['customers'][0]['months']), 3)
+        monthly = engine.build_dashboard(prep, prep.months)
+        self.assertEqual(len({h[0] for h in monthly['customers'][0]['history']}), 7)
+
+    def test_calendar_week_crosses_month_boundary_once(self):
+        prep = self.dated_frame(['1405/01/01', '1405/01/07', '1405/01/08',
+                                 '1405/01/29', '1405/01/31', '1405/02/01'])
+        data = engine.build_dashboard(prep, prep.months, {'report_interval': 'weekly'})
+        first = data['meta']['periods'][0]
+        self.assertEqual((first['start'], first['end']), ('1405/01/01', '1405/01/07'))
+        self.assertEqual(data['monthly'][0]['invoices'], 2)
+        shared = next(p for p in data['meta']['periods'] if p['start'] == '1405/01/29')
+        self.assertEqual(data['scopes'][shared['label']+'::all']['invoices'], 3)
+        self.assertTrue(any(row['invoices'] == 0 for row in data['monthly']))
+        self.assertEqual(sum(row['invoices'] for row in data['monthly']), 6)
+        one_month = engine.build_dashboard(prep, [prep.months[0]], {'report_interval': 'weekly'})
+        self.assertEqual(one_month['scopes']['all::all']['invoices'], 5)
+        self.assertEqual(one_month['meta']['periods'][-1]['selected_days'], 3)
+
+    def test_ten_day_leap_year_and_multiple_years(self):
+        prep = self.dated_frame(['1403/12/30', '1404/12/29', '1405/01/01'])
+        data = engine.build_dashboard(prep, prep.months, {'report_interval': 'ten_day'})
+        self.assertEqual(len(data['monthly']), 9)
+        self.assertEqual([p['end'] for p in data['meta']['periods']][2::3],
+                         ['1403/12/30', '1404/12/29', '1405/01/31'])
+        self.assertEqual(sum(row['invoices'] for row in data['monthly']), 3)
+
+    def test_excluded_visitor_does_not_remove_empty_month_periods(self):
+        frame = sample_frame().iloc[:2].copy()
+        frame['Seller'] = ['A', 'B']
+        frame['Date'] = ['1405/01/01', '1405/02/01']
+        prep = engine.prepare(frame, dict(MAPPING, date='Date'))
+        for interval in ('weekly', 'ten_day'):
+            data = engine.build_dashboard(prep, prep.months,
+                {'report_interval': interval, 'excluded_visitors': ['B']})
+            self.assertEqual(data['scopes']['all::all']['invoices'], 1)
+            self.assertTrue(data['meta']['periods'][-1]['start'].startswith('1405/02/'))
+            self.assertEqual(data['monthly'][-1]['net'], 0)
+
+    def test_short_intervals_require_complete_consistent_dates(self):
+        missing = engine.prepare(sample_frame(), MAPPING)
+        for interval in ('weekly', 'ten_day'):
+            with self.subTest(interval=interval), self.assertRaisesRegex(ValueError, 'تاریخ معتبر'):
+                engine.build_dashboard(missing, missing.months, {'report_interval': interval})
+        for bad in ('', '1405/07/31', '1405/01/32'):
+            prep = self.dated_frame(['1405/01/01', bad])
+            with self.subTest(date=bad), self.assertRaises(ValueError):
+                engine.build_dashboard(prep, prep.months, {'report_interval': 'ten_day'})
+        frame = sample_frame().iloc[:1].copy()
+        frame['Date'] = '1405/02/01'
+        prep = engine.prepare(frame, dict(MAPPING, date='Date'))
+        with self.assertRaisesRegex(ValueError, 'مطابقت ندارد'):
+            engine.build_dashboard(prep, prep.months, {'report_interval': 'weekly'})
+
     def test_persian_numbers(self):
         self.assertEqual(engine.to_number('۱٬۲۳۴٫۵'), 1234.5)
         self.assertEqual(engine.to_number('(12,345)'), -12345)
@@ -178,6 +246,8 @@ class DesktopTests(unittest.TestCase):
             self.wait_for_worker(win)
             self.assertEqual(win.stack.currentIndex(), 2)
             self.assertEqual(len(win.month_rows), 5)
+            self.assertEqual(win.interval_combo.count(), 3)
+            self.assertEqual(win._options()['report_interval'], 'monthly')
             self.assertFalse(win.cycle_combo.isEnabled())
             win.business_combo.setCurrentIndex(win.business_combo.findData('recurring'))
             self.assertTrue(win.cycle_combo.isEnabled())
@@ -197,6 +267,29 @@ class DesktopTests(unittest.TestCase):
             win._go(1)
             win.currency_combo.setCurrentIndex(0)
             self.assertIsNone(win.prepared)
+            win.close()
+
+    def test_desktop_builds_each_interval(self):
+        with tempfile.TemporaryDirectory() as folder:
+            frame = sample_frame().iloc[:3].copy()
+            frame['Date'] = ['1405/01/01', '1405/01/11', '1405/01/31']
+            frame['Month'] = engine.MONTH_NAMES[0]
+            win = desktop.MainWindow()
+            win.prepared = engine.prepare(frame, dict(MAPPING, date='Date'))
+            win._selected_months = lambda: win.prepared.months
+            errors = []
+            win._error = errors.append
+            win.open_after.setChecked(False)
+            for interval in ('monthly', 'weekly', 'ten_day'):
+                win.interval_combo.setCurrentIndex(win.interval_combo.findData(interval))
+                out = Path(folder) / f'{interval}.html'
+                win.out_edit.setText(str(out))
+                win._generate()
+                self.wait_for_worker(win)
+                self.assertTrue(out.is_file(), errors)
+                data = payload(out)
+                self.assertEqual(data['meta']['report_interval'], interval)
+                self.assertEqual(data['scopes']['all::all']['invoices'], 3)
             win.close()
 
     def test_mapping_fits_small_window(self):

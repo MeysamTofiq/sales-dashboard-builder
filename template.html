@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>داشبورد فروش و بازاریابی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06161f; --bg2:#0a2230; --card:#0d2a3a; --card2:#103346;
+  --line:rgba(255,255,255,.09); --txt:#eaf6fb; --mut:#8fb2c6; --mut2:#6d93a8;
+  --teal:#2ec4b6; --cyan:#4cc9f0; --orange:#ff8a3d; --gold:#ffd166;
+  --green:#3ddc97; --red:#ff6b6b; --purple:#a78bfa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);
+  font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+body{
+  background:
+    radial-gradient(1200px 600px at 90% -10%, rgba(46,196,182,.16), transparent 60%),
+    radial-gradient(900px 500px at 5% 5%, rgba(255,138,61,.12), transparent 60%),
+    linear-gradient(180deg,#06161f 0%,#071b26 40%,#06141c 100%);
+  background-attachment:fixed;
+}
+.page{max-width:1440px;margin:0 auto;padding:22px 22px 40px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 30px;margin-bottom:18px;
+  background:linear-gradient(120deg,#0b2b3a 0%,#0e3346 45%,#123243 100%);
+  border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hero-art{position:absolute;inset:0;opacity:.9;pointer-events:none}
+.hero-art svg{width:100%;height:100%;display:block}
+.hero-inner{position:relative;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;gap:16px;align-items:center}
+.logo{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;
+  background:linear-gradient(140deg,var(--orange),#ffb25e);color:#20140a;font-weight:900;
+  box-shadow:0 10px 26px rgba(255,138,61,.35)}
+h1{font-size:34px;font-weight:900;letter-spacing:-.5px;
+  background:linear-gradient(90deg,#fff,#ffd9b0 60%,#ffc38a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{color:#a9cede;font-size:14px;margin-top:4px;letter-spacing:2px}
+.hero-tools{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(3,17,25,.55);
+  border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;color:#cfe6f2}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{cursor:pointer;border:1px solid var(--line);background:rgba(3,17,25,.5);color:#bcd8e6;
+  padding:9px 18px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:700;transition:.2s}
+.filters button:hover{border-color:rgba(255,255,255,.28);color:#fff}
+.filters button.on{background:linear-gradient(135deg,var(--orange),#ffab5c);color:#25150a;border-color:transparent;
+  box-shadow:0 8px 22px rgba(255,138,61,.35)}
+
+/* ---------- selects ---------- */
+.sel-row{display:flex;gap:10px;flex-wrap:wrap}
+.sel{display:flex;align-items:center;gap:9px;background:rgba(3,17,25,.6);border:1px solid var(--line);
+  padding:8px 15px;border-radius:999px;font-size:13px;color:#cfe6f2;transition:.2s}
+.sel:focus-within{border-color:rgba(255,138,61,.55);box-shadow:0 0 0 3px rgba(255,138,61,.14)}
+.sel > span{font-size:11.5px;font-weight:800;color:var(--teal);white-space:nowrap}
+.sel select{background:transparent;border:none;color:#fff;font-family:inherit;font-size:13.5px;
+  font-weight:700;outline:none;cursor:pointer;max-width:200px}
+.sel select option{background:#0b2531;color:#eaf6fb;font-family:inherit}
+.sel b{color:var(--gold);font-size:12px}
+
+/* ---------- customer trend ---------- */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:450px;overflow-y:auto;
+  border:1px solid var(--line);border-radius:16px;padding:10px;background:rgba(4,17,24,.45)}
+.cgrid::-webkit-scrollbar{width:10px}
+.cgrid::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:8px}
+.cgrid::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--orange),var(--teal));border-radius:8px}
+.crow{display:grid;grid-template-columns:22px minmax(0,1fr) 104px;
+  grid-template-areas:"ck name tot" "ck mini tot";gap:3px 10px;align-items:start;
+  background:rgba(6,24,34,.5);border:1px solid var(--line);border-radius:13px;padding:8px 11px;
+  cursor:pointer;transition:.22s}
+.crow:hover{border-color:rgba(255,138,61,.5);background:rgba(255,138,61,.07);transform:translateY(-1px);
+  box-shadow:0 0 0 1px rgba(255,138,61,.25),0 0 18px -6px rgba(255,138,61,.6)}
+.crow .who{grid-area:name;min-width:0}
+.crow .who .t{font-size:12.8px;font-weight:800;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.crow .who .s{font-size:10.5px;color:var(--mut2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .mini{grid-area:mini;line-height:0;margin-top:3px}
+.crow .mini svg{display:block;width:100%;height:auto}
+.crow .tot{grid-area:tot;align-self:center;font-size:12.5px;font-weight:900;color:var(--gold);direction:ltr;text-align:left}
+.crow .tot small{display:block;font-size:10.5px;font-weight:800;margin-top:3px}
+.crow.off{opacity:.42;filter:saturate(.35)}
+.crow.off .who .t{text-decoration:line-through;text-decoration-color:rgba(255,107,107,.8);text-decoration-thickness:2px}
+.crow.off .tot{color:var(--mut2)}
+.ckb{grid-area:ck;display:grid;place-items:center;width:22px;height:22px;cursor:pointer;position:relative;margin-top:1px}
+.ckb input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.ckb i{width:18px;height:18px;border-radius:6px;border:1.5px solid rgba(143,178,198,.55);
+  background:rgba(3,17,25,.65);display:grid;place-items:center;transition:.18s}
+.ckb i::after{content:'';width:9px;height:5px;border-left:2px solid #04222b;border-bottom:2px solid #04222b;
+  transform:rotate(-45deg) scale(0);transition:.18s;margin-top:-2px}
+.ckb input:checked + i{background:linear-gradient(135deg,var(--teal),#4cc9f0);border-color:transparent;
+  box-shadow:0 0 12px -2px rgba(46,196,182,.85)}
+.ckb input:checked + i::after{transform:rotate(-45deg) scale(1)}
+.ckb:hover i{border-color:var(--teal);box-shadow:0 0 10px -3px rgba(46,196,182,.8)}
+.ckb input:focus-visible + i{outline:2px solid rgba(76,201,240,.8);outline-offset:2px}
+.excl-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:2px 0 12px;padding:9px 14px;border-radius:13px;font-size:12.5px;color:#ffd9c2;
+  background:linear-gradient(135deg,rgba(255,107,107,.14),rgba(255,138,61,.1));
+  border:1px solid rgba(255,138,61,.4)}
+.excl-bar b{color:#ffb27a}
+.btn-ghost{cursor:pointer;border:1px solid var(--line);background:rgba(3,17,25,.55);color:#bcd8e6;
+  border-radius:999px;font-family:inherit;font-weight:800;font-size:12px;padding:6px 14px;transition:.2s}
+.btn-ghost:hover{border-color:rgba(255,138,61,.6);color:#fff;box-shadow:0 0 18px -7px rgba(255,138,61,.9)}
+.t-up{color:var(--green)}.t-down{color:var(--red)}.t-flat{color:var(--mut2)}
+.tscroll{max-height:270px;overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{color:var(--mut2);font-size:11.5px;text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);
+  background:#0c2735;position:sticky;top:0;z-index:1}
+.tbl td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,.035)}
+.tbl .num{direction:ltr;text-align:left;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+
+/* ---------- grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-5{grid-column:span 5}
+.col-6{grid-column:span 6}.col-7{grid-column:span 7}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+.card{background:linear-gradient(160deg,rgba(16,51,70,.95),rgba(11,34,48,.95));
+  border:1px solid var(--line);border-radius:20px;padding:18px 20px;position:relative;overflow:hidden;
+  box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.card h3{font-size:15px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card .hint{font-size:11.5px;color:var(--mut2);margin-bottom:12px}
+.ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;
+  background:rgba(46,196,182,.16);color:var(--teal);border:1px solid rgba(46,196,182,.3)}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mut)}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-left:5px}
+
+/* ---------- KPI ---------- */
+.kpi{padding:18px 18px 16px}
+.kpi::after{content:'';position:absolute;inset:auto 0 0 0;height:3px;background:var(--acc,var(--teal));opacity:.85}
+.kpi .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kpi .lbl{font-size:13px;color:var(--mut);font-weight:600}
+.kpi .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
+.kpi .ic svg{width:20px;height:20px}
+.kpi .val{font-size:36px;font-weight:900;line-height:1.15;margin-top:10px;letter-spacing:-1px}
+.kpi .val small{font-size:14px;font-weight:700;color:var(--mut);margin-right:6px;letter-spacing:0}
+.kpi .sub{font-size:12px;color:var(--mut2);margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;
+  padding:4px 10px;border-radius:999px;margin-top:9px}
+.chip.up{background:rgba(61,220,151,.15);color:var(--green);border:1px solid rgba(61,220,151,.35)}
+.chip.down{background:rgba(255,107,107,.14);color:var(--red);border:1px solid rgba(255,107,107,.35)}
+.chip.flat{background:rgba(143,178,198,.13);color:#a9c6d6;border:1px solid rgba(143,178,198,.3)}
+
+/* ---------- stats strip ---------- */
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.stat{background:rgba(6,24,34,.55);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .k{font-size:11.5px;color:var(--mut2);font-weight:600}
+.stat .v{font-size:21px;font-weight:900;margin-top:4px;letter-spacing:-.5px}
+.stat .d{font-size:11px;color:var(--mut);margin-top:3px}
+.stat .v small{font-size:12px;color:var(--mut);font-weight:700;margin-right:4px}
+
+/* ---------- funnel ---------- */
+.funnel-wrap{display:flex;gap:14px;align-items:center}
+.funnel-wrap svg{flex:1;min-width:0}
+.funnel-side{width:150px;flex-shrink:0;display:flex;flex-direction:column;gap:12px}
+.fs{background:rgba(6,24,34,.55);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.fs .p{font-size:19px;font-weight:900}
+.fs .n{font-size:11px;color:var(--mut2);margin-top:2px;line-height:1.5}
+
+/* ---------- bars ---------- */
+.bars{display:flex;flex-direction:column;gap:11px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 58px;gap:10px;align-items:center}
+.bar-row .nm{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{height:14px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--c,var(--teal)),color-mix(in srgb,var(--c,var(--teal)) 55%,#fff));
+  transition:width .6s cubic-bezier(.4,0,.2,1)}
+.bar-row .pc{font-size:12.5px;font-weight:900;color:var(--gold);text-align:left;direction:ltr}
+.bar-row .meta{grid-column:2/4;font-size:10.5px;color:var(--mut2);margin-top:-6px}
+
+/* ---------- list ---------- */
+.list{display:flex;flex-direction:column;gap:10px}
+.li{display:flex;gap:11px;align-items:center;background:rgba(6,24,34,.5);border:1px solid var(--line);
+  border-radius:13px;padding:10px 12px}
+.rank{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:900;
+  background:rgba(255,138,61,.18);color:var(--orange);border:1px solid rgba(255,138,61,.35);flex-shrink:0}
+.li .body{flex:1;min-width:0}
+.li .t{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .s{font-size:10.5px;color:var(--mut2);margin-top:2px}
+.li .v{font-size:14px;font-weight:900;color:var(--gold);white-space:nowrap;direction:ltr}
+.mini-track{height:5px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:7px;overflow:hidden}
+.mini-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--orange),var(--gold))}
+
+/* ---------- donut ---------- */
+.donut-box{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.donut-box svg{width:170px;height:170px;flex-shrink:0}
+.dlegend{flex:1;min-width:150px;display:flex;flex-direction:column;gap:8px}
+.dl{display:flex;align-items:center;gap:8px;font-size:12px}
+.dl i{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.dl .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfe3ee}
+.dl .p{font-weight:900;color:var(--gold);direction:ltr}
+.donut-center{font-size:11px;fill:var(--mut)}
+
+/* ---------- insights ---------- */
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;margin:0}
+.ins-summary{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  color:var(--mut);font-size:11px;padding:0 2px 2px}
+.ins-count{border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800;
+  border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.ins-card{min-width:0;background:rgba(6,24,34,.56);border:1px solid var(--line);
+  border-right:3px solid var(--teal);border-radius:14px;padding:13px 15px;line-height:1.85;
+  color:#d6e9f3;transition:.2s}
+.ins-card:hover{transform:translateY(-1px);background:rgba(9,33,45,.78);box-shadow:0 8px 24px -18px rgba(46,196,182,.7)}
+.ins-card.risk{border-right-color:#ff6b6b}
+.ins-card.watch{border-right-color:#ffd166}
+.ins-card.opportunity{border-right-color:#4cc9f0}
+.ins-card.positive{border-right-color:#3ddc97}
+.ins-card h4{font-size:13px;color:#fff;margin:5px 0 4px;font-weight:900}
+.ins-card p{font-size:11.8px;color:#d6e9f3;margin:3px 0}
+.ins-card .ins-evidence{color:#b8d2df}
+.ins-card .ins-action{color:#9fe7dd;margin-top:7px}
+.ins-card .ins-tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:9.8px;
+  font-weight:900;background:rgba(46,196,182,.10);color:#9ff0e6;border:1px solid rgba(46,196,182,.22)}
+.ins-card.risk .ins-tag{background:rgba(255,107,107,.10);color:#ffc0c0;border-color:rgba(255,107,107,.25)}
+.ins-card.watch .ins-tag{background:rgba(255,209,102,.10);color:#ffe4a0;border-color:rgba(255,209,102,.25)}
+.ins-card.opportunity .ins-tag{background:rgba(76,201,240,.10);color:#aeeeff;border-color:rgba(76,201,240,.25)}
+.ins-card.positive .ins-tag{background:rgba(61,220,151,.10);color:#a4f4cf;border-color:rgba(61,220,151,.25)}
+.ins-caveat{margin-top:12px;padding:10px 13px;border:1px solid rgba(255,209,102,.18);
+  border-radius:12px;background:rgba(255,209,102,.045);font-size:10.8px;line-height:1.9;color:var(--mut)}
+
+/* ---------- guide ---------- */
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g{background:rgba(6,24,34,.5);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.g .t{font-size:13px;font-weight:900;color:var(--teal);margin-bottom:5px}
+.g .d{font-size:12px;color:var(--mut);line-height:1.95}
+
+/* ---------- footer ---------- */
+.banner{margin-top:18px;border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center;justify-content:center;
+  background:linear-gradient(120deg,rgba(255,138,61,.18),rgba(46,196,182,.14));
+  border:1px solid rgba(255,255,255,.12);text-align:center;flex-wrap:wrap}
+.banner .tx{font-size:19px;font-weight:900;letter-spacing:-.3px}
+.banner .sb{font-size:12.5px;color:var(--mut);margin-top:5px;line-height:1.9}
+.trophy{font-size:34px}
+.note{font-size:11.5px;color:var(--mut2);text-align:center;margin-top:14px;line-height:2}
+.data-warnings{margin:10px auto 0;padding:9px 12px;max-width:880px;text-align:right;
+  border:1px solid rgba(255,209,102,.22);border-radius:11px;background:rgba(255,209,102,.045);color:#d9c99e}
+.data-warnings ul{margin:4px 18px 0 0;padding:0}
+
+@media(max-width:1240px){
+  .col-3{grid-column:span 6}.col-4{grid-column:span 6}
+  .col-5,.col-7,.col-8{grid-column:span 12}
+  .strip{grid-template-columns:repeat(3,1fr)}
+  .guide{grid-template-columns:1fr 1fr}
+  .cgrid{max-height:380px}
+}
+@media(max-width:760px){
+  .col-3,.col-4,.col-6{grid-column:span 12}
+  .strip{grid-template-columns:1fr 1fr}
+  .ins,.guide,.two{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:110px 1fr 50px}
+  h1{font-size:26px}
+  .cgrid{grid-template-columns:1fr}
+  .pareto-stats{grid-template-columns:1fr}
+  .cmp-row{grid-template-columns:100px 1fr}
+  .funnel-wrap{flex-direction:column}.funnel-side{width:100%;flex-direction:row;flex-wrap:wrap}
+  .fs{flex:1;min-width:140px}
+}
+
+/* ---------- روند هفتگی / منطقه‌ای ---------- */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.wcell{background:rgba(6,24,34,.55);border:1px solid var(--line);border-radius:13px;padding:10px 12px;position:relative;overflow:hidden}
+.wcell .wk{font-size:11px;color:var(--mut2);font-weight:800}
+.wcell .wv{font-size:16px;font-weight:900;margin-top:4px;letter-spacing:-.4px}
+.wcell .wd{font-size:11px;font-weight:800;margin-top:3px}
+.wcell::after{content:'';position:absolute;inset:auto 0 0 0;height:2px;background:var(--wc,var(--teal));opacity:.8}
+
+/* ---------- مقایسه کارشناسان ---------- */
+.cmp-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px}
+.cmp-table th{font-size:11.5px;color:var(--mut2);padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+.cmp-table td{padding:10px;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table .lbl{font-weight:800;color:#cfe3ee}
+.cmp-table .va,.cmp-table .vb{direction:ltr;text-align:left;font-weight:900}
+.cmp-table .win{position:relative}
+.cmp-table .win::after{content:'★';color:var(--gold);font-size:10px;margin-right:5px;
+  text-shadow:0 0 8px rgba(255,209,102,.8);animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+.cmp-bars{display:flex;flex-direction:column;gap:13px}
+.cmp-row{display:grid;grid-template-columns:132px 1fr;gap:10px;align-items:center}
+.cmp-row .nm{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-pair{display:flex;flex-direction:column;gap:5px}
+.cmp-bar{height:12px;border-radius:7px;background:rgba(255,255,255,.07);overflow:hidden;position:relative}
+.cmp-bar i{display:block;height:100%;border-radius:7px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.cmp-bar b{position:absolute;top:-1px;font-size:9.5px;font-weight:900;padding:0 6px;line-height:14px;border-radius:6px}
+.cmp-legend{display:flex;gap:14px;font-size:11.5px;color:var(--mut);flex-wrap:wrap}
+.cmp-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:5px}
+
+/* ---------- پارتو / تازگی ---------- */
+.pareto-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.pstat{background:rgba(6,24,34,.55);border:1px solid var(--line);border-radius:13px;padding:11px 12px;text-align:center}
+.pstat .v{font-size:19px;font-weight:900;letter-spacing:-.5px;color:var(--gold)}
+.pstat .k{font-size:10.5px;color:var(--mut2);margin-top:4px;line-height:1.6}
+.rec-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;
+  background:rgba(6,24,34,.5);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-bottom:10px;position:relative;overflow:hidden}
+.rec-row .lab{font-size:13px;font-weight:800}
+.rec-row .sub{font-size:11px;color:var(--mut2);margin-top:3px}
+.rec-row .num{font-size:20px;font-weight:900;direction:ltr;text-align:left}
+.rec-row .num small{font-size:11px;color:var(--mut);font-weight:700;margin-right:4px}
+.rec-row::before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:var(--rc,var(--teal))}
+
+/* ---------- موشن و نئون ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,138,61,.0)}50%{box-shadow:0 0 22px -4px rgba(255,138,61,.55)}}
+@keyframes neonFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+@keyframes floatDot{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes shimmer{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+
+.card{animation:riseIn .55s cubic-bezier(.2,.8,.2,1) both}
+.grid > .card:nth-child(1){animation-delay:.02s}
+.grid > .card:nth-child(2){animation-delay:.06s}
+.grid > .card:nth-child(3){animation-delay:.1s}
+.grid > .card:nth-child(4){animation-delay:.14s}
+.grid > .card:nth-child(5){animation-delay:.18s}
+.grid > .card:nth-child(6){animation-delay:.22s}
+.grid > .card:nth-child(7){animation-delay:.26s}
+.grid > .card:nth-child(8){animation-delay:.3s}
+.grid > .card:nth-child(9){animation-delay:.34s}
+.grid > .card:nth-child(n+10){animation-delay:.38s}
+
+.card{transition:border-color .3s, box-shadow .3s, transform .3s}
+.card:hover{border-color:rgba(255,138,61,.4);box-shadow:0 0 0 1px rgba(255,138,61,.18), 0 0 30px -8px rgba(255,138,61,.5), 0 16px 40px rgba(0,0,0,.3)}
+.kpi{overflow:hidden}
+.kpi::before{content:'';position:absolute;top:-60%;left:-30%;width:60%;height:220%;transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);pointer-events:none}
+.kpi:hover::before{animation:shimmer 1.1s ease}
+.kpi .val{text-shadow:0 0 22px color-mix(in srgb, var(--acc,var(--teal)) 45%, transparent)}
+.kpi:hover{transform:translateY(-3px)}
+.filters button.on{animation:glowPulse 2.6s ease-in-out infinite}
+.logo{animation:floatDot 3.4s ease-in-out infinite}
+.dot{animation:glowPulse 3s ease-in-out infinite}
+.ico{transition:transform .25s, box-shadow .25s}
+.card:hover .ico{transform:scale(1.12) rotate(-6px);box-shadow:0 0 14px -2px rgba(46,196,182,.7)}
+.bar-fill{position:relative}
+.bar-row:hover .bar-fill{filter:brightness(1.25) drop-shadow(0 0 6px var(--c,var(--teal)))}
+.bar-row:hover .nm{color:#fff;text-shadow:0 0 10px rgba(255,255,255,.35)}
+svg .neon-line{filter:drop-shadow(0 0 5px rgba(255,138,61,.55))}
+svg .neon-dot{animation:floatDot 2.8s ease-in-out infinite}
+.draw-anim{stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000);animation:drawLine 1.4s cubic-bezier(.4,0,.2,1) forwards}
+.grow-anim{transform-origin:right;animation:growX .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ins li{transition:transform .25s, border-color .25s, box-shadow .25s}
+.ins li:hover{transform:translateY(-2px);border-color:rgba(46,196,182,.45);box-shadow:0 0 18px -6px rgba(46,196,182,.6)}
+.li{transition:transform .22s, border-color .22s, box-shadow .22s}
+.li:hover{transform:translateX(-4px);border-color:rgba(255,138,61,.45);box-shadow:0 0 16px -6px rgba(255,138,61,.6)}
+.banner{position:relative;overflow:hidden}
+.banner::after{content:'';position:absolute;top:0;bottom:0;width:40%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:shimmer 4.5s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .draw-anim{stroke-dashoffset:0 !important}
+  .grow-anim{transform:none !important}
+}
+
+/* ---------- چاپ / خروجی PDF ---------- */
+.print-only{display:none}
+@media print{
+  @page{size:A3 landscape;margin:9mm}
+  html,body{background:#06161f !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{max-width:none;padding:0}
+  .card,.hero,.banner,.crow,.li,.stat,.rec-row,.cmp-row{break-inside:avoid;page-break-inside:avoid}
+  .card{box-shadow:none;animation:none !important;transform:none !important}
+  .card:hover{box-shadow:none}
+  .filters,.sel-row{display:none !important}
+  .print-only{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:#cfe6f2;
+    background:rgba(3,17,25,.6);border:1px solid var(--line);border-radius:12px;padding:9px 14px}
+  .print-only b{color:var(--gold)}
+  .tscroll{max-height:none;overflow:visible}
+  .cgrid{max-height:none;overflow:visible;grid-template-columns:1fr 1fr}
+  #custCard{break-inside:auto;page-break-inside:auto}
+  #custCard .crow{break-inside:avoid;page-break-inside:avoid}
+  .tbl th{position:static}
+  #custBody .two{break-inside:avoid}
+  .draw-anim{stroke-dashoffset:0 !important;animation:none !important}
+  .grow-anim{transform:none !important;animation:none !important}
+  .neon-dot,.dot,.logo,.banner::after{animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-art">
+      <svg viewBox="0 0 1400 320" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff8a3d" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#ffd166" stop-opacity=".35"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2ec4b6" stop-opacity=".75"/>
+            <stop offset="1" stop-color="#0b3d4d" stop-opacity=".1"/>
+          </linearGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="16"/>
+          </filter>
+        </defs>
+        <g filter="url(#soft)" opacity=".55">
+          <ellipse cx="1180" cy="40" rx="230" ry="110" fill="url(#g1)"/>
+          <ellipse cx="920" cy="120" rx="180" ry="90" fill="#2ec4b6" opacity=".5"/>
+          <ellipse cx="200" cy="250" rx="260" ry="120" fill="url(#g2)"/>
+          <ellipse cx="520" cy="300" rx="200" ry="90" fill="#ff8a3d" opacity=".35"/>
+        </g>
+        <path d="M0,210 C220,150 340,270 560,225 C780,180 900,265 1120,215 C1260,185 1340,225 1400,205 L1400,320 L0,320 Z"
+              fill="#071b26" opacity=".55"/>
+        <path d="M0,250 C240,205 380,300 620,262 C860,224 1000,300 1400,255 L1400,320 L0,320 Z"
+              fill="#06161f" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <div class="brand">
+        <div class="logo">◈</div>
+        <div>
+          <h1>داشبورد فروش و بازاریابی</h1>
+          <div class="tagline">ویزیتور · مشتری · محصول · بازار</div>
+        </div>
+      </div>
+      <div class="hero-tools">
+        <div class="pill">📅 بازه تحلیل: <b id="period" style="color:#fff"></b></div>
+        <div class="filters" id="filters"></div>
+        <div class="sel-row">
+          <label class="sel"><span>👤 کارشناس</span>
+            <select id="visitorSel" title="فیلتر کارشناس / ویزیتور"></select></label>
+          <label class="sel"><span>🛍 مشتری (روند خرید)</span>
+            <select id="customerSel" title="فیلتر مشتری برای نمایش روند خرید"></select></label>
+          <label class="sel" id="activeBox" style="display:none"><span>فعال:</span><b id="activeTxt"></b></label>
+        </div>
+        <div class="print-only" id="printBox"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <!-- KPI cards -->
+    <section class="card kpi col-3" style="--acc:var(--orange)">
+      <div class="top"><span class="lbl">فروش خالص</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span></div>
+      <div class="val" id="k-net">—</div>
+      <div class="sub" id="k-net-sub">—</div>
+      <div class="chip flat" id="k-net-chip">—</div>
+    </section>
+
+    <section class="card kpi col-3" style="--acc:var(--teal)">
+      <div class="top"><span class="lbl">تعداد واحد فروخته‌شده</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span></div>
+      <div class="val" id="k-units">—</div>
+      <div class="sub" id="k-units-sub">—</div>
+      <div class="chip flat" id="k-units-chip">—</div>
+    </section>
+
+    <section class="card kpi col-3" style="--acc:var(--cyan)">
+      <div class="top"><span class="lbl">فاکتور فروش</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span></div>
+      <div class="val" id="k-inv">—</div>
+      <div class="sub" id="k-inv-sub">—</div>
+      <div class="chip flat" id="k-inv-chip">—</div>
+    </section>
+
+    <section class="card kpi col-3" style="--acc:var(--gold)">
+      <div class="top"><span class="lbl">مشتری فعال</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div>
+      <div class="val" id="k-cust">—</div>
+      <div class="sub" id="k-cust-sub">—</div>
+      <div class="chip flat" id="k-cust-chip">—</div>
+    </section>
+
+    <!-- stats strip -->
+    <section class="card col-12">
+      <div class="head-row">
+        <div><h3><span class="ico">◧</span>شاخص‌های تکمیلی بازاریابی</h3>
+          <div class="hint">میانگین‌ها، سلامت حاشیه سود و ریسک تمرکز فروش در بازه انتخابی</div></div>
+      </div>
+      <div class="strip" id="strip"></div>
+    </section>
+
+    <!-- funnel + visitors -->
+    <section class="card col-5">
+      <div class="head-row"><div>
+        <h3><span class="ico">▽</span>قیف ماندگاری مشتری</h3>
+        <div class="hint">از پایگاه مشتریان تا وفاداری در طول دوره — کل دوره (ثابت)</div>
+      </div></div>
+      <div class="funnel-wrap">
+        <div id="funnel-svg"></div>
+        <div class="funnel-side" id="funnel-side"></div>
+      </div>
+    </section>
+
+    <section class="card col-7">
+      <div class="head-row">
+        <div><h3><span class="ico">▤</span>سهم ویزیتورها از فروش</h3>
+          <div class="hint">رتبه‌بندی بر اساس فروش خالص + تعداد فاکتور و مشتری هر ویزیتور</div></div>
+        <div class="legend"><span><i style="background:linear-gradient(90deg,#2ec4b6,#9ff0e6)"></i>سهم از فروش</span></div>
+      </div>
+      <div class="bars" id="visitors"></div>
+    </section>
+
+    <!-- trend + products -->
+    <section class="card col-8">
+      <div class="head-row">
+        <div><h3 id="trendTitle"><span class="ico">〽</span>روند فروش</h3>
+          <div class="hint" id="trendHint"></div></div>
+        <div class="legend">
+          <span><i style="background:#ff8a3d"></i>فروش خالص (محور چپ)</span>
+          <span><i style="background:#2ec4b6"></i>تعداد واحد (محور راست)</span>
+        </div>
+      </div>
+      <div id="trend"></div>
+      <div class="wgrid" id="weekCells"></div>
+    </section>
+
+    <section class="card col-4">
+      <div class="head-row"><div>
+        <h3><span class="ico">★</span>محصولات پرفروش</h3>
+        <div class="hint">رتبه‌بندی بر اساس تعداد واحد فروخته‌شده</div>
+      </div></div>
+      <div class="list" id="products"></div>
+    </section>
+
+    <!-- regional weekly trend -->
+    <section class="card col-7">
+      <div class="head-row">
+        <div><h3 id="regionTitle"><span class="ico">🗺</span>روند فروش منطقه‌ای</h3>
+          <div class="hint" id="regionHint"></div></div>
+        <div class="legend" id="regLegend"></div>
+      </div>
+      <div id="regionTrend"></div>
+    </section>
+
+    <!-- consultant comparison -->
+    <section class="card col-5">
+      <div class="head-row">
+        <div><h3><span class="ico">⚔</span>مقایسه عملکرد دو کارشناس</h3>
+          <div class="hint">مقایسه KPIها و فروش در مناطق مختلف — بازه از فیلتر بالای صفحه اعمال می‌شود</div></div>
+      </div>
+      <div class="cmp-head">
+        <label class="sel"><span>کارشناس ۱</span><select id="cmpA"></select></label>
+        <label class="sel"><span>کارشناس ۲</span><select id="cmpB"></select></label>
+      </div>
+      <div id="cmpBody"></div>
+    </section>
+
+    <!-- customer purchase trend -->
+    <section class="card col-12" id="custCard">
+      <div class="head-row">
+        <div><h3><span class="ico">◷</span>روند خرید مشتریان</h3>
+          <div class="hint" id="cust-hint">روند خرید هر مشتری در بازه‌های گزارش، کنار نام او</div></div>
+        <div class="legend" id="custLegend"></div>
+      </div>
+      <div class="excl-bar" id="exclBar" style="display:none">
+        <span id="exclTxt"></span>
+        <button class="btn-ghost" id="exclReset">↺ بازگرداندن همه مشتریان</button>
+      </div>
+      <div id="custBody"></div>
+    </section>
+    <section class="card col-4">
+      <div class="head-row"><div>
+        <h3><span class="ico">◐</span>ترکیب فروش گروه‌های کالایی</h3>
+        <div class="hint">سهم هر گروه اصلی از فروش خالص</div>
+      </div></div>
+      <div class="donut-box"><div id="donut"></div><div class="dlegend" id="dlegend"></div></div>
+    </section>
+
+    <section class="card col-4">
+      <div class="head-row"><div>
+        <h3><span class="ico">▦</span>پوشش استانی</h3>
+        <div class="hint">سهم استان‌ها از فروش خالص</div>
+      </div></div>
+      <div class="bars" id="provinces"></div>
+    </section>
+
+    <section class="card col-4">
+      <div class="head-row"><div>
+        <h3><span class="ico">◎</span>شهرستان‌های برتر</h3>
+        <div class="hint">بیشترین فروش خالص به تفکیک شهرستان</div>
+      </div></div>
+      <div class="bars" id="cities"></div>
+    </section>
+
+    <!-- ABC / Pareto -->
+    <section class="card col-7">
+      <div class="head-row">
+        <div><h3><span class="ico">◫</span>تحلیل ABC — منحنی پارتو</h3>
+          <div class="hint">سهم تجمعی فروش با مرتب‌سازی کالاها از پرفروش‌ترین؛ مشخص می‌کند چند کالا چند درصد فروش را می‌سازد</div></div>
+      </div>
+      <div id="pareto"></div>
+      <div class="pareto-stats" id="paretoStats"></div>
+    </section>
+
+    <!-- Recency -->
+    <section class="card col-5">
+      <div class="head-row">
+        <div><h3><span class="ico">⏲</span>تازگی خرید مشتریان (Recency)</h3>
+          <div class="hint">آخرین بازه خرید مشتری در فایل؛ فاصله از آخرین خرید به‌تنهایی ریزش را ثابت نمی‌کند</div></div>
+      </div>
+      <div id="recency"></div>
+    </section>
+
+    <!-- insights -->
+    <section class="card col-12">
+      <div class="head-row"><div>
+        <h3><span class="ico">✦</span>تحلیل و بینش‌های بازاریابی</h3>
+        <div class="hint" id="ins-hint">خلاصه‌ای خودکار از عملکرد بازه انتخابی</div>
+      </div></div>
+      <div class="ins" id="insights"></div>
+      <div class="ins-caveat" id="insCaveat"></div>
+    </section>
+
+    <!-- guide -->
+    <section class="card col-12">
+      <div class="head-row"><div>
+        <h3><span class="ico">ⓘ</span>راهنمای معیارها (KPI)</h3>
+        <div class="hint">تعریف دقیق هر شاخص و نحوه محاسبه آن در این گزارش</div>
+      </div></div>
+      <div class="guide" id="guide"></div>
+    </section>
+
+  </main>
+
+  <div class="banner">
+    <div class="trophy">🏆</div>
+    <div>
+      <div class="tx">فروش بیشتر، مشتری وفادارتر</div>
+      <div class="sb" id="banner-sub">—</div>
+    </div>
+  </div>
+
+  <div class="note" id="note"></div>
+</div>
+
+<script id="payload" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('payload').textContent);
+const MONTHS = D.meta.months;
+const INTERVAL = D.meta.report_interval || 'monthly';
+const INTERVAL_LABEL = D.meta.interval_label || 'ماهانه';
+const PERIODS = D.meta.periods || MONTHS.map((label,i)=>({label,start_day:i*30+1,end_day:i*30+30}));
+const IT = D.meta.insight_thresholds || {
+  min_customers_for_concentration:10,min_customers_for_rate:30,
+  customer_top5_watch_pct:45,customer_top5_high_pct:60,customer_top1_high_pct:30,
+  discount_watch_pct:8,discount_high_pct:12,
+  top_city_watch_pct:45,top_category_watch_pct:60,top_product_watch_pct:35,
+  growth_drop_pct:-15,growth_good_pct:20,monthly_cv_watch:.5
+};
+const COLORS = ['#ff8a3d','#2ec4b6','#4cc9f0','#ffd166','#a78bfa','#f472b6','#3ddc97','#94a3b8','#fb923c','#67e8f9'];
+let SCOPE = 'all', VISITOR = 'all', CUSTOMER = 'all';
+
+function scopeKey(){
+  return SCOPE + '::' + VISITOR;
+}
+let RAW = null, EXCL = new Set(), _aggKey = '', _aggCache = null;
+
+function initRaw(){                          // تجزیه داده خام فقط در اولین حذف مشتری
+  if(RAW) return;
+  const rows = [];
+  const scale = D.rawMeta.moneyScale === undefined ? 1000 : D.rawMeta.moneyScale;
+  D.raw.split(';').forEach(s=>{
+    const f = s.split(',');
+    rows.push([+f[0], +f[1], +f[2], +f[3], +f[4], +f[5], +f[6]*scale, +f[7], +f[8]*scale, +f[9]]);
+  });
+  RAW = {rows, prods:D.rawMeta.prods, cats:D.rawMeta.cats, prodCat:D.rawMeta.prodCat,
+         cityProv:D.rawMeta.cityProv, cities:D.rawMeta.cities};
+}
+function recencyDefs(){                      // سه سبد تازگی، سازگار با هر تعداد ماه
+  const N = MONTHS.length, last = N-1;
+  const activeStart = N >= 4 ? N-3 : Math.max(0, N-2);
+  return [
+    {label:'تازه — آخرین خرید در ' + MONTHS[last], test:m => m === last},
+    {label: activeStart >= last
+        ? 'فعال — آخرین خرید در ' + MONTHS[last]
+        : (activeStart === last-1
+            ? 'فعال — آخرین خرید در ' + MONTHS[activeStart]
+            : 'فعال — آخرین خرید در ' + MONTHS[activeStart] + ' تا ' + MONTHS[last-1]),
+     test:m => m >= activeStart && m <= last-1},
+    {label: activeStart === 1
+        ? 'قدیمی‌تر — فقط ' + MONTHS[0] + ' خرید کرده'
+        : (activeStart > 1
+            ? 'قدیمی‌تر — آخرین خرید پیش از ' + MONTHS[activeStart]
+            : 'قدیمی‌تر — آخرین خرید در بازه‌های قبل'),
+     test:m => m < activeStart},
+  ];
+}
+function concentrationStats(pairs){
+  const rows = pairs.map(([name,value])=>({name:String(name),net:Number(value)||0}))
+    .filter(x=>x.net>0).sort((a,b)=>b.net-a.net);
+  const total=rows.reduce((s,x)=>s+x.net,0);
+  const shares=rows.map(x=>x.net/total*100);
+  const hhi=shares.reduce((s,x)=>s+x*x,0);
+  return {
+    entities:pairs.length,positive_entities:rows.length,basis:'positive_net',total,
+    top1_pct:shares.slice(0,1).reduce((a,b)=>a+b,0),
+    top3_pct:shares.slice(0,3).reduce((a,b)=>a+b,0),
+    top5_pct:shares.slice(0,5).reduce((a,b)=>a+b,0),
+    top10_pct:shares.slice(0,10).reduce((a,b)=>a+b,0),
+    hhi,effective_entities:hhi?10000/hhi:0,
+    top:rows.slice(0,5).map((x,i)=>({...x,share:shares[i]}))
+  };
+}
+function aggRaw(mIdx, vName, excl){          // بازمحاسبه کامل یک بازه بدون مشتری‌های حذف‌شده
+  initRaw();
+  const vis = D.meta.visitors;
+  const vi = vName === 'all' ? -1 : vis.indexOf(vName);
+  const codeOf = c => D.customers[c].code;
+
+  let net=0, gross=0, disc=0, positiveGross=0, positiveGrossDiscount=0, units=0, minD=1e9, maxD=-1;
+  const invs = new Set(), custs = new Set();
+  const vNet={}, vUnits={}, vInv={}, vCust={}, vCNet={}, cMonth={};
+  const cNet={}, cInv={};
+  const pNet={}, pUnits={}, pInv={};
+  const kNet={}, kUnits={};
+  const ctNet={}, ctUnits={}, ctCust={};
+  const daily={}, dailyU={};
+  const regMap={};
+
+  for(const r of RAW.rows){
+    const c=r[0], v=r[1], m=r[2], d=r[3], inv=r[4], p=r[5], n=r[6], u=r[7], dc=r[8], ct=r[9];
+    if(mIdx >= 0 && m !== mIdx) continue;
+    if(vi >= 0 && v !== vi) continue;
+    if(excl.size && excl.has(codeOf(c))) continue;
+    net+=n; gross+=n+dc; disc+=dc; units+=u;
+    if(n+dc>0){ positiveGross+=n+dc; positiveGrossDiscount+=dc; }
+    invs.add(inv); custs.add(c);
+    vNet[v]=(vNet[v]||0)+n; vUnits[v]=(vUnits[v]||0)+u;
+    (vInv[v]=vInv[v]||new Set()).add(inv); (vCust[v]=vCust[v]||new Set()).add(c);
+    vCNet[v]=vCNet[v]||{}; vCNet[v][c]=(vCNet[v][c]||0)+n;
+    cMonth[c]=cMonth[c]||new Set(); cMonth[c].add(m);
+    cNet[c]=(cNet[c]||0)+n; (cInv[c]=cInv[c]||new Set()).add(inv);
+    pNet[p]=(pNet[p]||0)+n; pUnits[p]=(pUnits[p]||0)+u; (pInv[p]=pInv[p]||new Set()).add(inv);
+    const k = RAW.prodCat[p]; kNet[k]=(kNet[k]||0)+n; kUnits[k]=(kUnits[k]||0)+u;
+    ctNet[ct]=(ctNet[ct]||0)+n; ctUnits[ct]=(ctUnits[ct]||0)+u; (ctCust[ct]=ctCust[ct]||new Set()).add(c);
+    daily[d]=(daily[d]||0)+n; dailyU[d]=(dailyU[d]||0)+u;
+    regMap[m+'|'+v+'|'+ct] = (regMap[m+'|'+v+'|'+ct]||0)+n;
+    if(d<minD) minD=d; if(d>maxD) maxD=d;
+  }
+  if(!custs.size) return null;
+
+  const invoices = invs.size, customers = custs.size;
+  let repeat=0, heavy=0;
+  custs.forEach(c=>{ const ic=cInv[c].size; if(ic>=2) repeat++; if(ic>=5) heavy++; });
+  let cr5_cust=0, cr5_vis=0;
+
+  const totalUnits = units || 1, totalNet = net || 1;
+  const visitors_list = vis.map((name,i)=>({name, net:vNet[i]||0, units:vUnits[i]||0,
+      invoices:(vInv[i]||new Set()).size, customers:(vCust[i]||new Set()).size,
+      share:(vNet[i]||0)/totalNet*100}))
+    .filter(x=>x.net>0).sort((a,b)=>b.net-a.net);
+  const vShow = visitors_list.slice(0,8);
+  if(visitors_list.length > 8){
+    const rest = visitors_list.slice(8);
+    vShow.push({name:'سایر ویزیتورها', net:rest.reduce((a,b)=>a+b.net,0), units:rest.reduce((a,b)=>a+b.units,0),
+      invoices:rest.reduce((a,b)=>a+b.invoices,0), customers:rest.reduce((a,b)=>a+b.customers,0),
+      share:rest.reduce((a,b)=>a+b.share,0)});
+  }
+
+  const prodArr = Object.keys(pNet).filter(p=>RAW.prods[p]!=='نامشخص').map(p=>({p, net:pNet[p], units:pUnits[p]||0, invoices:(pInv[p]||new Set()).size}))
+    .sort((a,b)=>b.net-a.net);
+  const totalProdUnits = prodArr.reduce((a,b)=>a+b.units,0) || 1;
+  const products = prodArr.slice(0,8).map(x=>({name:RAW.prods[x.p], net:x.net, units:x.units,
+      invoices:x.invoices, share:x.units/totalProdUnits*100}));
+
+  const catArr = Object.keys(kNet).map(k=>({name:RAW.cats[k], net:kNet[k], units:kUnits[k]||0}))
+    .sort((a,b)=>b.net-a.net);
+  const catTotal = net || 1;
+  const categories = catArr.slice(0,7);
+  if(catArr.length > 7){
+    const rest = catArr.slice(7);
+    categories.push({name:'سایر گروه‌ها', net:rest.reduce((a,b)=>a+b.net,0), units:rest.reduce((a,b)=>a+b.units,0),
+      share:rest.reduce((a,b)=>a+b.net,0)/catTotal*100});
+  }
+  categories.forEach(x=>{ if(x.share===undefined) x.share = x.net/catTotal*100; });
+
+  // جغرافیا (از شهرستان → استان)
+  const prNet={}, prUnits={}, prCust={};
+  Object.keys(ctNet).forEach(ct=>{
+    const pr = RAW.cityProv[ct];
+    prNet[pr]=(prNet[pr]||0)+ctNet[ct]; prUnits[pr]=(prUnits[pr]||0)+ctUnits[ct];
+    ctCust[ct].forEach(c=>{ (prCust[pr]=prCust[pr]||new Set()).add(c); });
+  });
+  const provinces = Object.keys(prNet).map(pr=>({name:pr, net:prNet[pr], units:prUnits[pr]||0,
+      customers:(prCust[pr]||new Set()).size, share:prNet[pr]/catTotal*100})).sort((a,b)=>b.net-a.net);
+  const cities = Object.keys(ctNet).map(ct=>({name:RAW.cities[ct], net:ctNet[ct], units:ctUnits[ct]||0,
+      customers:(ctCust[ct]||new Set()).size, share:ctNet[ct]/catTotal*100})).sort((a,b)=>b.net-a.net);
+  const customerConcentration = concentrationStats([...custs].map(c=>[D.customers[c].name,cNet[c]||0]));
+  const productConcentration = concentrationStats(Object.keys(pNet).filter(p=>RAW.prods[p]!=='نامشخص').map(p=>[RAW.prods[p],pNet[p]]));
+  const categoryConcentration = concentrationStats(Object.keys(kNet).filter(k=>RAW.cats[k]!=='نامشخص').map(k=>[RAW.cats[k],kNet[k]]));
+  const cityConcentration = concentrationStats(Object.keys(ctNet).filter(c=>RAW.cities[c]!=='نامشخص').map(c=>[RAW.cities[c],ctNet[c]]));
+  const visitorPortfolios = vis.map((name,i)=>({
+    visitor:name,
+    customer_concentration:concentrationStats(Object.keys(vCNet[i]||{}).map(c=>
+      [D.customers[+c].name,vCNet[i][c]]))
+  })).filter(x=>x.customer_concentration.entities>0);
+  const visitorConcentration = concentrationStats(vis.map((name,i)=>[name,vNet[i]||0]));
+  cr5_cust=customerConcentration.top5_pct;
+  cr5_vis=visitorConcentration.top5_pct;
+  let cohort = null;
+  if(mIdx<0 && MONTHS.length>1){
+    const first=[...custs].filter(c=>cMonth[c]?.has(0));
+    const returned=first.filter(c=>[...cMonth[c]].some(m=>m>0));
+    const loyal=first.filter(c=>MONTHS.every((_,m)=>cMonth[c]?.has(m)));
+    cohort={first_month_customers:first.length,returned_later:returned.length,
+      retained_all_months:loyal.length,
+      returned_pct:first.length?returned.length/first.length*100:0,
+      retained_all_pct:first.length?loyal.length/first.length*100:0};
+  }
+
+  const dailyRows = [];
+  for(let d=minD; d<=maxD; d++) dailyRows.push({d:D.days[d]||'', net:daily[d]||0, units:dailyU[d]||0});
+
+  // پارتو
+  let pareto = null;
+  const positiveProducts=prodArr.filter(x=>x.net>0), positiveProductNet=positiveProducts.reduce((s,x)=>s+x.net,0);
+  if(positiveProducts.length){
+    const cum=[]; let acc=0;
+    positiveProducts.forEach(x=>{ acc+=x.net; cum.push(acc/positiveProductNet*100); });
+    const pts=[]; const nP = positiveProducts.length;
+    for(let p=10; p<=100; p+=10){ const k=Math.max(1, Math.round(nP*p/100)); pts.push([p, +cum[k-1].toFixed(2)]); }
+    const k20 = Math.max(1, Math.round(nP*0.2));
+    const k80 = Math.min(cum.findIndex(v=>v>=80)+1 || nP, nP);
+    pareto = {points:pts, top20_rev:+(cum[k20-1]).toFixed(1), top20_n:k20, n_products:nP,
+              p80_products:k80, p80_share:+(k80/nP*100).toFixed(1)};
+  }
+
+  // تازگی خرید
+  const cl = custLast(excl);
+  const recency = recencyDefs().map(def=>{
+    let customers=0, nsum=0;
+    custs.forEach(c=>{ if(def.test(cl[c])){ customers++; nsum+=cNet[c]; } });
+    return {label:def.label, customers, net:Math.round(nsum)};
+  });
+
+  const a = {
+    net, gross, disc, units, invoices, customers, visitors:visitors_list.length,
+    cities_covered:cities.length ? undefined : 0, provinces_covered:provinces.length,
+    aov: invoices ? net/invoices : 0, aur: units ? net/units : 0,
+    units_per_inv: invoices ? units/invoices : 0, inv_per_cust: customers ? invoices/customers : 0,
+    disc_rate: positiveGross ? positiveGrossDiscount/positiveGross*100 : 0, repeat_customers:repeat, repeat_rate: customers ? repeat/customers*100 : 0,
+    heavy_customers:heavy, heavy_rate: customers ? heavy/customers*100 : 0,
+    cr5_cust, cr5_vis, penetration: customers/(D.meta.total_customers - excl.size)*100,
+    customer_concentration:customerConcentration, product_concentration:productConcentration,
+    category_concentration:categoryConcentration, city_concentration:cityConcentration,
+    visitor_concentration:visitorConcentration, visitor_portfolios:visitorPortfolios, cohort,
+    products, visitors_list:vShow, categories, provinces, cities,
+    daily:dailyRows, pareto, recency, regions:cities.slice(0,12), regMap,
+  };
+  // شهرستان‌های پوشش‌داده‌شده
+  a.cities_covered = Object.keys(ctNet).length;
+  a.provinces_covered = provinces.length;
+  // مشتری جدید: نخستین خرید در همین بازه
+  const target = mIdx < 0 ? 0 : mIdx;
+  let nc = 0;
+  custs.forEach(c=>{ const im = D.customers[c].inv_months; let f=-1; for(let i=0;i<im.length;i++){ if(im[i]>0){ f=i; break; } } if(f===target) nc++; });
+  a.new_customers = nc;
+  return a;
+}
+let _clKey='', _clMap=null;
+function custLast(excl){                     // آخرین ماه خرید هر مشتری (با حذف‌شده‌ها)
+  const key = [...excl].sort().join(',');
+  if(_clKey === key && _clMap) return _clMap;
+  initRaw();
+  const codeOf = c => D.customers[c].code;
+  const m = {};
+  for(const r of RAW.rows){
+    if(excl.size && excl.has(codeOf(r[0]))) continue;
+    const c = r[0];
+    if(m[c]===undefined || r[2] > m[c]) m[c] = r[2];
+  }
+  _clKey = key; _clMap = m;
+  return m;
+}
+function scopeAgg(){                         // بازه فعلی؛ با حذف مشتری از داده خام بازمحاسبه می‌شود
+  if(!EXCL.size) return D.scopes[scopeKey()] || zeroAgg();
+  const key = scopeKey() + '#' + [...EXCL].sort().join(',');
+  if(_aggKey !== key){
+    _aggCache = aggRaw(SCOPE==='all' ? -1 : MONTHS.indexOf(SCOPE), VISITOR, EXCL) || zeroAgg();
+    _aggKey = key;
+  }
+  return _aggCache;
+}
+function zeroAgg(){
+  return {net:0, gross:0, disc:0, units:0, invoices:0, customers:0, visitors:0,
+    cities_covered:0, provinces_covered:0, aov:0, aur:0, units_per_inv:0, inv_per_cust:0,
+    disc_rate:0, repeat_customers:0, repeat_rate:0, heavy_customers:0, heavy_rate:0,
+    cr5_cust:0, cr5_vis:0, penetration:0, new_customers:0,
+    products:[], visitors_list:[], categories:[], provinces:[], cities:[],
+    daily:[], pareto:null, recency:[], regions:[], regMap:{},
+    insights:['با مشتریان انتخابی فعلی، داده‌ای برای این بازه وجود ندارد.']};
+}
+const S = () => scopeAgg();
+function monthScope(v){                       // بازه یک ماه با کارشناسِ دلخواه (یا همه)
+  return D.scopes[SCOPE + '::' + v] || D.scopes[SCOPE + '::all'] || null;
+}
+function customersOf(v){
+  const list = v === 'all' ? D.customers : D.customers.filter(c => c.visitor === v);
+  return list;
+}
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const nf = (v, d=0) => Number(v).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+const pct = (v, d=1) => (v>=0?'':'') + Number(v).toFixed(d) + '%';
+const shortDate = s => /^\d{4}\/\d{1,2}\/\d{1,2}$/.test(String(s)) ? String(s).slice(5) : String(s);
+
+function moneyParts(v){
+  const a = Math.abs(v);
+  if(a >= 1e9)  return {n:nf(v/1e9,1),  u:'میلیارد تومان'};
+  if(a >= 1e6)  return {n:nf(v/1e6,1),  u:'میلیون تومان'};
+  if(a >= 1e3)  return {n:nf(v/1e3,0),  u:'هزار تومان'};
+  return {n:nf(v), u:'تومان'};
+}
+const money = v => { const m = moneyParts(v); return m.n + ' ' + m.u; };
+const moneyShort = v => { const m = moneyParts(v); return m.n; };
+
+function growth(cur, prev){
+  if(prev === null || prev === undefined || !prev) return null;
+  return (cur - prev) / prev * 100;
+}
+function setChip(el, g, label){
+  if(g === null || g === undefined){ el.className = 'chip flat'; el.textContent = label || '—'; return; }
+  const up = g >= 0;
+  el.className = 'chip ' + (Math.abs(g) < 0.05 ? 'flat' : (up ? 'up' : 'down'));
+  el.innerHTML = (Math.abs(g) < 0.05 ? '◆ ' : (up ? '▲ ' : '▼ ')) + (up?'+':'') + g.toFixed(1) + '% ' + (label||'');
+}
+
+/* ---------- filters ---------- */
+function buildFilters(){
+  const box = $('filters');
+  const items = [['all','کل دوره']].concat(MONTHS.map(m=>[m,m]));
+  box.innerHTML = items.map(([k,l])=>`<button data-k="${k}" class="${k===SCOPE?'on':''}">${l}</button>`).join('');
+  box.querySelectorAll('button').forEach(b => b.onclick = () => setScope(b.dataset.k));
+}
+function setScope(k){
+  SCOPE = k;
+  document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  render();
+}
+
+/* ---------- فیلتر کارشناس و فیلتر مشتری ---------- */
+function buildVisitorSelect(){
+  const sel = $('visitorSel');
+  const opts = [['all','همه کارشناسان']].concat(D.meta.visitors.map(v=>[v,v]));
+  sel.innerHTML = opts.map(([k,l])=>`<option value="${k}"${k===VISITOR?' selected':''}>${l}</option>`).join('');
+  sel.onchange = () => {
+    VISITOR = sel.value;
+    const c = D.customers.find(x => x.code === CUSTOMER);
+    if(CUSTOMER !== 'all' && (!c || (VISITOR !== 'all' && c.visitor !== VISITOR))) CUSTOMER = 'all';
+    buildCustomerSelect();
+    render();
+  };
+}
+function buildCustomerSelect(){
+  const sel = $('customerSel');
+  const list = customersOf(VISITOR);
+  const opts = [['all','همه مشتریان (' + list.length + ')']].concat(list.map(c=>[c.code, c.name]));
+  sel.innerHTML = opts.map(([k,l])=>`<option value="${k}"${k===CUSTOMER?' selected':''}>${l}</option>`).join('');
+  sel.onchange = () => { CUSTOMER = sel.value; render(); };
+}
+function renderActiveBox(){
+  const box = $('activeBox');
+  const parts = [];
+  if(VISITOR !== 'all') parts.push('کارشناس: ' + VISITOR);
+  if(CUSTOMER !== 'all'){
+    const c = D.customers.find(x => x.code === CUSTOMER);
+    if(c) parts.push('مشتری: ' + c.name);
+  }
+  if(!parts.length){ box.style.display = 'none'; return; }
+  box.style.display = '';
+  $('activeTxt').textContent = parts.join(' · ');
+}
+function renderPrintBox(){
+  const c = CUSTOMER === 'all' ? null : D.customers.find(x => x.code === CUSTOMER);
+  const parts = [
+    'بازه '+INTERVAL_LABEL+': <b>' + (SCOPE === 'all' ? 'کل دوره' : SCOPE) + '</b>',
+    'کارشناس: <b>' + (VISITOR === 'all' ? 'همه کارشناسان' : VISITOR) + '</b>',
+    'مشتری: <b>' + (c ? c.name : 'همه مشتریان') + '</b>',
+  ];
+  if(EXCL.size) parts.push('مشتریان حذف‌شده از گزارش: <b>' + nf(EXCL.size) + '</b>');
+  parts.push('تهیه‌شده در: <b>' + new Date().toLocaleDateString('fa-IR') + '</b>');
+  $('printBox').innerHTML = parts.map(p => '<span>' + p + '</span>').join('');
+}
+function renderExclBar(){
+  const bar = $('exclBar');
+  if(!bar) return;
+  if(!EXCL.size){ bar.style.display = 'none'; return; }
+  bar.style.display = 'flex';
+  $('exclTxt').innerHTML = '<b>' + nf(EXCL.size) + '</b> مشتری از کل گزارش حذف شده؛ همه شاخص‌ها، نمودارها و جداول بدون آن‌ها بازمحاسبه می‌شوند.';
+  $('exclReset').onclick = () => {
+    EXCL.clear(); _aggKey = '';
+    render();
+  };
+}
+
+/* ---------- KPI ---------- */
+function prevMonthKey(){
+  if(SCOPE === 'all') return null;
+  const i = MONTHS.indexOf(SCOPE);
+  return i > 0 ? MONTHS[i-1] : null;
+}
+function prevScope(){
+  const pk = prevMonthKey();
+  if(!pk) return null;
+  if(EXCL.size) return aggRaw(MONTHS.indexOf(pk), VISITOR, EXCL);
+  return D.scopes[pk + '::' + VISITOR] || zeroAgg();
+}
+function renderKpis(){
+  const s = S();
+  const pk = prevMonthKey();
+  const p = prevScope();
+
+  $('k-net').innerHTML = moneyParts(s.net).n + '<small>' + moneyParts(s.net).u + '</small>';
+  $('k-net-sub').textContent = 'شامل ' + money(s.disc) + ' تخفیف از ' + money(s.gross) + ' فروش ناخالص';
+  setChip($('k-net-chip'), p ? growth(s.net, p.net) : null,
+          p ? 'نسبت به ' + pk : (SCOPE==='all' ? 'میانگین هر بازه ' + money(s.net/MONTHS.length) : 'بازه پایه دوره'));
+
+  $('k-units').innerHTML = nf(Math.round(s.units)) + '<small>واحد</small>';
+  $('k-units-sub').textContent = 'میانگین ' + s.units_per_inv.toFixed(1) + ' واحد در هر فاکتور';
+  setChip($('k-units-chip'), p ? growth(s.units, p.units) : null,
+          p ? 'نسبت به ' + pk : (SCOPE==='all' ? 'میانگین هر بازه ' + nf(Math.round(s.units/MONTHS.length)) : 'بازه پایه دوره'));
+
+  $('k-inv').innerHTML = nf(s.invoices) + '<small>فاکتور</small>';
+  $('k-inv-sub').textContent = 'ارزش متوسط هر فاکتور (AOV) ' + money(s.aov);
+  setChip($('k-inv-chip'), p ? growth(s.invoices, p.invoices) : null,
+          p ? 'نسبت به ' + pk : (SCOPE==='all' ? 'میانگین هر بازه ' + nf(Math.round(s.invoices/MONTHS.length)) : 'بازه پایه دوره'));
+
+  $('k-cust').innerHTML = nf(s.customers) + '<small>مشتری</small>';
+  $('k-cust-sub').textContent = nf(s.new_customers) + ' مشتری جدید · ' + s.inv_per_cust.toFixed(1) + ' فاکتور برای هر مشتری';
+  setChip($('k-cust-chip'), p ? growth(s.customers, p.customers) : null,
+          p ? 'نسبت به ' + pk : (SCOPE==='all' ? 'کل پایگاه مشتریان' : 'بازه پایه دوره'));
+}
+
+/* ---------- stats strip ---------- */
+function renderStrip(){
+  const s = S();
+  const wholeTeam = (SCOPE==='all' && VISITOR==='all');
+  const effBase = D.meta.total_customers - EXCL.size;
+  const items = [
+    {k:'AOV — میانگین ارزش فاکتور', v:D.meta.invoice_ids_complete===false?'—':money(s.aov), d:'فروش خالص ÷ فاکتور یکتا'},
+    {k:'AUR — درآمد خالص به‌ازای واحد', v:money(s.aur), d:'فقط اگر واحدهای کالا هم‌جنس باشند'},
+    {k:'نسبت تخفیف به ناخالص', v:pct(s.disc_rate,2), d:'به‌تنهایی حاشیه سود را نشان نمی‌دهد'},
+    {k:'مشتریان چندفاکتوری', v:D.meta.invoice_ids_complete===false?'—':pct(s.repeat_rate), d:D.meta.invoice_ids_complete===false?'شناسه فاکتور ناقص':'حداقل دو فاکتور در پنجره؛ نه معیار قطعی وفاداری'},
+    {k:'فعالیت در پایگاه فایل',
+     v:(wholeTeam ? nf(s.customers)+' از '+nf(effBase) : pct(s.penetration)),
+     d:(wholeTeam ? 'کل پایگاه مشتریان در دوره خرید کرده‌اند' : nf(s.customers) + ' مشتری فعال در این بازه')},
+    {k:'CR5 — تمرکز فروش', v:pct(s.cr5_cust), d:'سهم ۵ مشتری از فروش خالص مثبت'},
+  ];
+  $('strip').innerHTML = items.map(i=>`<div class="stat"><div class="k">${i.k}</div><div class="v">${i.v}</div><div class="d">${i.d}</div></div>`).join('');
+}
+
+/* ---------- funnel ---------- */
+function renderFunnel(){
+  let F, base;
+  if(EXCL.size){                             // قیف با مشتری‌های حذف‌شده بازمحاسبه شود
+    initRaw();
+    const codeOf = c => D.customers[c].code;
+    const sets = MONTHS.map(()=>new Set());
+    for(const r of RAW.rows){
+      if(EXCL.has(codeOf(r[0]))) continue;
+      sets[r[2]].add(r[0]);
+    }
+    const later = new Set();
+    sets.slice(1).forEach(s=>s.forEach(c=>later.add(c)));
+    const returned = [...sets[0]].filter(c=>later.has(c)).length;
+    const loyal = MONTHS.length === 1
+      ? sets[0].size
+      : [...sets[0]].filter(c=>sets.every(s=>s.has(c))).length;
+    F = [
+      {label:'مشتریان پایگاه', value:D.meta.total_customers - EXCL.size, note:'کل مشتریانی که حداقل یک بار خرید کرده‌اند'},
+      {label:'خریداران ' + MONTHS[0], value:sets[0].size, note:'کوهورت آغاز دوره؛ مبنا اندازه‌گیری ماندگاری'},
+      {label:'بازگشتی‌ها', value:returned, note:'از کوهورت ' + MONTHS[0] + '، در بازه‌های بعد دوباره خرید کرده‌اند'},
+      {label:'حاضر در همه '+MONTHS.length+' بازه', value:loyal, note:'در همه بازه‌های گزارش خرید کرده‌اند؛ وفاداری قطعی نیست'},
+    ];
+  } else {
+    F = D.funnel;
+  }
+  base = F[0].value;
+  const W = 470, rowH = 66, gap = 8, top = 12;
+  const H = top + F.length*rowH + (F.length-1)*gap;
+  const cx = 235, maxW = 330;
+  const w = v => Math.max(90, maxW * v / Math.max(base,1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">`;
+  const cols = ['#1f7f8c','#2ec4b6','#ffd166','#ff8a3d'];
+  for(let i=0;i<F.length;i++){
+    const y = top + i*(rowH+gap);
+    const w1 = w(F[i].value);
+    const w2 = (i < F.length-1) ? w(F[i+1].value) : w1*0.72;
+    const p = `M${cx-w1/2},${y} L${cx+w1/2},${y} L${cx+w2/2},${y+rowH} L${cx-w2/2},${y+rowH} Z`;
+    const dark = (i===0||i===1);
+    svg += `<path d="${p}" fill="${cols[i]}" opacity="${i===2?0.95:0.92}"/>`;
+    const shortLabel = i===1 ? 'خریداران بازه اول' : i===3 ? 'خریدار همه بازه‌ها' : F[i].label;
+    svg += `<text x="${cx}" y="${y+rowH/2-6}" text-anchor="middle" font-size="13" font-weight="800"
+             fill="${dark?'#04222b':'#25150a'}"><title>${F[i].label}</title>${shortLabel}</text>`;
+    svg += `<text x="${cx}" y="${y+rowH/2+17}" text-anchor="middle" font-size="17" font-weight="900"
+             fill="${dark?'#04222b':'#25150a'}">${nf(F[i].value)}</text>`;
+    svg += `<circle cx="${cx+w1/2+16}" cy="${y+rowH/2}" r="3.5" fill="#8fb2c6"/>`;
+  }
+  svg += '</svg>';
+  $('funnel-svg').innerHTML = svg;
+
+  $('funnel-side').innerHTML = F.map((f,i)=>{
+    const share = f.value/base*100;
+    return `<div class="fs"><div class="p" style="color:${cols[i]}">${share.toFixed(1)}%</div>
+            <div class="n">${f.note}</div></div>`;
+  }).join('');
+}
+
+/* ---------- bar list ---------- */
+function barList(el, rows, colorFn, metaFn){
+  const max = Math.max(...rows.map(r=>r.share)) || 1;
+  el.innerHTML = rows.map((r,i)=>{
+    const c = colorFn(r,i);
+    const meta = metaFn ? metaFn(r) : '';
+    return `<div class="bar-row">
+      <div class="nm" title="${r.name}">${r.name}</div>
+      <div class="bar-track"><div class="bar-fill" style="--c:${c};width:${(r.share/max*100).toFixed(1)}%"></div></div>
+      <div class="pc">${r.share.toFixed(1)}%</div>
+      ${meta?`<div class="meta">${meta}</div>`:''}
+    </div>`;
+  }).join('');
+}
+function renderVisitors(){
+  const base = EXCL.size
+    ? (aggRaw(SCOPE === 'all' ? -1 : MONTHS.indexOf(SCOPE), 'all', EXCL) || zeroAgg())
+    : (D.scopes[SCOPE + '::all'] || D.scopes['all::all']);
+  const rows = base.visitors_list;
+  const on = VISITOR;
+  barList($('visitors'), rows,
+    (r,i) => (on !== 'all' && r.name !== on) ? '#33505f'
+           : (i === rows.length-1 && r.name === 'سایر ویزیتورها') ? '#94a3b8' : COLORS[i%COLORS.length],
+    r => `${money(r.net)} · ${nf(r.invoices)} فاکتور · ${nf(r.customers)} مشتری · ${nf(Math.round(r.units))} واحد`);
+}
+function renderProvinces(){
+  const rows = S().provinces;
+  barList($('provinces'), rows, (r,i)=>['#ff8a3d','#2ec4b6','#4cc9f0','#ffd166'][i%4],
+    r => `${money(r.net)} · ${nf(r.customers)} مشتری`);
+}
+function renderCities(){
+  const rows = S().cities;
+  barList($('cities'), rows, (r,i)=>COLORS[i%COLORS.length],
+    r => `${money(r.net)} · ${nf(Math.round(r.units))} واحد · ${nf(r.customers)} مشتری`);
+}
+
+/* ---------- روند فروش منطقه‌ای هفتگی ---------- */
+const REG_COLORS = ['#ff8a3d','#2ec4b6','#4cc9f0','#ffd166','#a78bfa'];
+function regionFacts(){                      // [week, visitor, city, net] با اعمال حذف مشتری‌ها
+  if(!EXCL.size) return D.periodFacts || D.weekFacts;
+  initRaw();
+  const out = [];
+  const rm = S().regMap || {};
+  for(const k in rm){
+    const p = k.split('|');
+    out.push([+p[0], D.meta.visitors[+p[1]], RAW.cities[+p[2]], rm[k]]);
+  }
+  return out;
+}
+function renderRegionTrend(){
+  const facts = regionFacts();
+  const monthIdx = SCOPE === 'all' ? -1 : MONTHS.indexOf(SCOPE);
+  const wkSet = {};
+  facts.forEach(f => {
+    if(VISITOR !== 'all' && f[1] !== VISITOR) return;
+    if(monthIdx >= 0 && f[0] !== monthIdx) return;
+    wkSet[f[0]] = 1;
+  });
+  const weeks = MONTHS.map((_,i)=>i).filter(i=>monthIdx<0 || i===monthIdx);
+  if(!weeks.length){ $('regionTrend').innerHTML = '<div class="hint">داده‌ای برای این بازه وجود ندارد.</div>'; $('regLegend').innerHTML=''; return; }
+
+  // شهرستان‌های برتر در همین بازه
+  const tot = {};
+  facts.forEach(f => {
+    if(VISITOR !== 'all' && f[1] !== VISITOR) return;
+    if(monthIdx >= 0 && f[0] !== monthIdx) return;
+    tot[f[2]] = (tot[f[2]] || 0) + f[3];
+  });
+  const topCities = Object.keys(tot).sort((a,b)=>tot[b]-tot[a]).slice(0,5);
+
+  const series = topCities.map((c,ci) => {
+    const byW = {};
+    facts.forEach(f => {
+      if(f[2] !== c) return;
+      if(VISITOR !== 'all' && f[1] !== VISITOR) return;
+      if(monthIdx >= 0 && f[0] !== monthIdx) return;
+      byW[f[0]] = (byW[f[0]] || 0) + f[3];
+    });
+    return {name:c, color:REG_COLORS[ci], vals: weeks.map(w => byW[w] || 0)};
+  });
+
+  const W=860, H=300, ml=74, mr=16, mt=18, mb=48;
+  const iw=W-ml-mr, ih=H-mt-mb;
+  const maxV = Math.max(...series.flatMap(s=>s.vals), 1);
+  const div = maxV >= 1e9 ? 1e9 : (maxV >= 1e6 ? 1e6 : 1e3);
+  const unit = maxV >= 1e9 ? 'میلیارد' : (maxV >= 1e6 ? 'میلیون' : 'هزار');
+  const n = weeks.length;
+  const X = i => ml + (n<=1 ? iw/2 : i*iw/(n-1));
+  const Y = v => mt + ih - (v/(maxV*1.12))*ih;
+
+  let g = '';
+  for(let i=0;i<=4;i++){
+    const y = mt + ih - i*ih/4;
+    g += `<line x1="${ml}" y1="${y}" x2="${ml+iw}" y2="${y}" stroke="rgba(255,255,255,.08)"/>`;
+    g += `<text x="${ml-9}" y="${y+4}" text-anchor="end" font-size="10.5" fill="#6d93a8">${(maxV*1.12*i/4/div).toFixed(1)}</text>`;
+  }
+  g += `<text x="${ml-9}" y="${mt-5}" text-anchor="end" font-size="10" fill="#8fb2c6">${unit} تومان</text>`;
+
+  let xl = '';
+  weeks.forEach((w,i)=>{
+    if(n>12 && i%Math.ceil(n/12)!==0 && i!==n-1) return;
+    xl += `<text x="${X(i)}" y="${mt+ih+22}" text-anchor="middle" font-size="10.5" fill="#6d93a8">${shortDate(PERIODS[w].start || MONTHS[w])}</text>`;
+  });
+
+  let hits = '';
+  const bw = iw/Math.max(n-1,1);
+  weeks.forEach((w,i)=>{
+    hits += `<rect x="${X(i)-bw/2}" y="${mt}" width="${bw}" height="${ih}" fill="transparent"><title>${MONTHS[w]}</title></rect>`;
+  });
+
+  let paths = '';
+  series.forEach((s,si)=>{
+    const pts = s.vals.map((v,i)=>[X(i), Y(v)]);
+    const d = pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    const len = Math.ceil(iw*1.7);
+    paths += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linejoin="round"
+      class="draw-anim" style="--len:${len};animation-delay:${si*.12}s"/>`;
+    paths += pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${s.color}" stroke="#0d2a3a" stroke-width="1.8">
+      <title>${s.name} — ${MONTHS[weeks[i]]}: ${money(s.vals[i])}</title></circle>`).join('');
+  });
+
+  $('regionTrend').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}${paths}${xl}${hits}</svg>`;
+  $('regLegend').innerHTML = series.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('');
+}
+
+/* ---------- مقایسه دو کارشناس ---------- */
+let CMP_A = null, CMP_B = null;
+function buildCompareSelects(){
+  const vs = D.meta.visitors;
+  CMP_A = CMP_A || vs[0];
+  CMP_B = CMP_B || (vs.find(v=>v!==CMP_A) || vs[0]);
+  [['cmpA','A'],['cmpB','B']].forEach(([id,which])=>{
+    const sel = $(id);
+    sel.innerHTML = vs.map(v=>`<option value="${v}"${v===(which==='A'?CMP_A:CMP_B)?' selected':''}>${v}</option>`).join('');
+    sel.onchange = () => {
+      if(which==='A') CMP_A = sel.value; else CMP_B = sel.value;
+      if(CMP_A === CMP_B){                       // جلوگیری از انتخاب یکسان
+        const other = vs.find(v=>v!==sel.value);
+        if(which==='A'){ CMP_B = other; $('cmpB').value = other; }
+        else { CMP_A = other; $('cmpA').value = other; }
+      }
+      renderCompare();
+    };
+  });
+}
+function cmpSummary(v){
+  if(!EXCL.size) return (D.compare[v] && D.compare[v][SCOPE]) || null;
+  return aggRaw(SCOPE==='all' ? -1 : MONTHS.indexOf(SCOPE), v, EXCL);
+}
+function renderCompare(){
+  const box = $('cmpBody');
+  const A = cmpSummary(CMP_A), B = cmpSummary(CMP_B);
+  const period = SCOPE === 'all' ? 'کل دوره' : SCOPE;
+
+  if(!A && !B){
+    box.innerHTML = `<div class="hint">هیچ‌کدام از این دو کارشناس در بازه «${period}» فروشی ثبت نکرده‌اند.</div>`;
+    return;
+  }
+
+  const rows = [
+    {k:'فروش خالص', a:A?A.net:0, b:B?B.net:0, f:money, hi:true},
+    {k:'تعداد واحد', a:A?A.units:0, b:B?B.units:0, f:v=>nf(Math.round(v))},
+    {k:'تعداد فاکتور', a:A?A.invoices:0, b:B?B.invoices:0, f:v=>nf(v)},
+    {k:'مشتری فعال', a:A?A.customers:0, b:B?B.customers:0, f:v=>nf(v)},
+    {k:'میانگین ارزش فاکتور', a:A?A.aov:0, b:B?B.aov:0, f:money},
+    {k:'تعداد شهرستان پوشش‌داده‌شده', a:A?(A.cities_covered!==undefined?A.cities_covered:A.cities):0,
+      b:B?(B.cities_covered!==undefined?B.cities_covered:B.cities):0, f:v=>nf(v)},
+  ];
+
+  const tbl = `<table class="cmp-table">
+    <thead><tr><th>شاخص (${period})</th><th style="direction:ltr;text-align:left">${CMP_A}</th>
+      <th style="direction:ltr;text-align:left">${CMP_B}</th></tr></thead>
+    <tbody>${rows.map(r=>{
+      const aw = r.a > r.b, bw = r.b > r.a;
+      return `<tr><td class="lbl">${r.k}</td>
+        <td class="va ${aw?'win':''}">${A?r.f(r.a):'—'}</td>
+        <td class="vb ${bw?'win':''}">${B?r.f(r.b):'—'}</td></tr>`;
+    }).join('')}</tbody></table>`;
+
+  // نمودار مقایسه‌ای مناطق (شهرستان‌های دو طرف)
+  const regMap = {};
+  const fill = (S_, tag) => {
+    if(!S_) return;
+    S_.regions.forEach(r=>{
+      if(!regMap[r.name]) regMap[r.name] = {a:0,b:0};
+      regMap[r.name][tag] = r.net;
+    });
+  };
+  fill(A,'a'); fill(B,'b');
+  const cityNames = Object.keys(regMap)
+    .sort((x,y)=>(regMap[y].a+regMap[y].b)-(regMap[x].a+regMap[x].b)).slice(0,7);
+  const maxR = Math.max(...cityNames.flatMap(c=>[regMap[c].a, regMap[c].b]), 1);
+
+  const bars = cityNames.length ? `<div class="hint" style="margin:16px 0 10px">فروش خالص در مناطق (شهرستان‌ها) — ۷ منطقه پراکندگی دو کارشناس</div>
+    <div class="cmp-legend" style="margin-bottom:12px">
+      <span><i style="background:#ff8a3d"></i>${CMP_A}</span>
+      <span><i style="background:#2ec4b6"></i>${CMP_B}</span>
+    </div>
+    <div class="cmp-bars">${cityNames.map(c=>{
+      const r = regMap[c];
+      return `<div class="cmp-row">
+        <div class="nm" title="${c}">${c}</div>
+        <div class="cmp-pair">
+          <div class="cmp-bar"><i class="grow-anim" style="width:${(r.a/maxR*100).toFixed(1)}%;background:linear-gradient(90deg,#ff8a3d,#ffab5c)"></i>
+            <b style="right:6px;color:#25150a;background:rgba(255,138,61,.9)">${r.a?money(r.a):'—'}</b></div>
+          <div class="cmp-bar"><i class="grow-anim" style="width:${(r.b/maxR*100).toFixed(1)}%;background:linear-gradient(90deg,#2ec4b6,#9ff0e6);animation-delay:.12s"></i>
+            <b style="right:6px;color:#04222b;background:rgba(46,196,182,.9)">${r.b?money(r.b):'—'}</b></div>
+        </div>
+      </div>`;
+    }).join('')}</div>` : '<div class="hint">منطقه‌ای برای مقایسه ثبت نشده است.</div>';
+
+  box.innerHTML = `<div style="overflow-x:auto">${tbl}</div>${bars}`;
+}
+
+/* ---------- تحلیل ABC (پارتو) ---------- */
+function renderPareto(){
+  const p = S().pareto;
+  if(!p){ $('pareto').innerHTML = '<div class="hint">داده‌ای موجود نیست.</div>'; $('paretoStats').innerHTML=''; return; }
+  const pts = [[0,0]].concat(p.points);
+  const W=760, H=250, ml=48, mr=16, mt=16, mb=42;
+  const iw=W-ml-mr, ih=H-mt-mb;
+  const X = v => ml + v/100*iw;
+  const Y = v => mt + ih - v/100*ih;
+
+  let g = '';
+  [0,20,40,60,80,100].forEach(v=>{
+    g += `<line x1="${ml}" y1="${Y(v)}" x2="${ml+iw}" y2="${Y(v)}" stroke="rgba(255,255,255,.08)"/>`;
+    g += `<text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="#6d93a8">${v}٪</text>`;
+    g += `<text x="${X(v)}" y="${mt+ih+20}" text-anchor="middle" font-size="10.5" fill="#6d93a8">${v}٪</text>`;
+  });
+  // خط مرجع 80/20
+  g += `<line x1="${X(20)}" y1="${Y(0)}" x2="${X(20)}" y2="${Y(80)}" stroke="#ffd166" stroke-dasharray="4 5" opacity=".7"/>`;
+  g += `<line x1="${ml}" y1="${Y(80)}" x2="${X(20)}" y2="${Y(80)}" stroke="#ffd166" stroke-dasharray="4 5" opacity=".7"/>`;
+  g += `<text x="${X(20)+6}" y="${Y(80)-7}" font-size="10.5" fill="#ffd166" font-weight="700">قاعده ۸۰/۲۰</text>`;
+  g += `<text x="${ml+iw/2}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#8fb2c6">سهم درصدی کالاها (از پرفروش‌ترین)</text>`;
+
+  const d = pts.map((p2,i)=>(i?'L':'M')+X(p2[0]).toFixed(1)+','+Y(p2[1]).toFixed(1)).join(' ');
+  const area = d + ` L${X(100)},${Y(0)} L${X(0)},${Y(0)} Z`;
+  const dots = p.points.map(pt=>`<circle cx="${X(pt[0])}" cy="${Y(pt[1])}" r="4" fill="#4cc9f0" stroke="#0d2a3a" stroke-width="1.8">
+    <title>${pt[0]}٪ کالاها ← ${pt[1]}٪ فروش</title></circle>`).join('');
+  const len = Math.ceil(iw*1.5);
+
+  $('pareto').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
+    <defs><linearGradient id="paG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4cc9f0" stop-opacity=".3"/><stop offset="1" stop-color="#4cc9f0" stop-opacity="0"/>
+    </linearGradient></defs>
+    ${g}
+    <path d="${area}" fill="url(#paG)"/>
+    <path d="${d}" fill="none" stroke="#4cc9f0" stroke-width="2.8" stroke-linejoin="round" class="neon-line draw-anim" style="--len:${len}"/>
+    ${dots}
+  </svg>`;
+
+  $('paretoStats').innerHTML = `
+    <div class="pstat"><div class="v">${p.top20_rev}٪</div><div class="k">فروش از ${nf(p.top20_n)} کالای برتر (۲۰٪ کالاها)</div></div>
+    <div class="pstat"><div class="v">${nf(p.p80_products)}</div><div class="k">کالا لازم برای رسیدن به ۸۰٪ فروش (${p.p80_share}٪ کل کالاها)</div></div>
+    <div class="pstat"><div class="v">${nf(p.n_products)}</div><div class="k">کل کالاهای فروخته‌شده در این بازه</div></div>`;
+}
+
+/* ---------- تازگی خرید (Recency) ---------- */
+function renderRecency(){
+  const rows = S().recency;
+  if(!rows || !rows.length){ $('recency').innerHTML = '<div class="hint">داده‌ای موجود نیست.</div>'; return; }
+  const total = rows.reduce((a,b)=>a+b.customers,0) || 1;
+  const cols = ['#3ddc97','#4cc9f0','#ff6b6b'];
+  $('recency').innerHTML = rows.map((r,i)=>{
+    const share = (r.customers/total*100);
+    return `<div class="rec-row" style="--rc:${cols[i]}">
+      <div>
+        <div class="lab">${r.label}</div>
+        <div class="sub">${money(r.net)} فروش · ${share.toFixed(1)}٪ از مشتریان بازه</div>
+        <div class="bar-track" style="margin-top:8px;height:8px">
+          <div class="bar-fill grow-anim" style="width:${share.toFixed(1)}%;background:${cols[i]};animation-delay:${i*.12}s"></div>
+        </div>
+      </div>
+      <div class="num" style="color:${cols[i]}">${nf(r.customers)}<small>مشتری</small></div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- trend (هفتگی) ---------- */
+function periodBuckets(){
+  initRaw();
+  const out=PERIODS.map((p,i)=>({index:i,label:p.label,from:p.start||p.label,to:p.end||p.label,net:0,units:0}));
+  const vi=VISITOR==='all'?-1:D.meta.visitors.indexOf(VISITOR);
+  for(const r of RAW.rows){
+    if((vi>=0 && r[1]!==vi) || EXCL.has(D.customers[r[0]].code)) continue;
+    out[r[2]].net+=r[6]; out[r[2]].units+=r[7];
+  }
+  return out.filter(d=>SCOPE==='all' || d.label===SCOPE);
+}
+function renderTrend(){
+  const data = periodBuckets();
+  $('trendTitle').textContent='روند فروش '+INTERVAL_LABEL;
+  $('trendHint').textContent='جمع فروش خالص و تعداد جزء در هر بازه؛ درصدها تغییر خام مبلغ‌اند. طول بازه، روزهای کاری و کامل بودن داده را برای مقایسه بررسی کنید.';
+  $('regionTitle').textContent='روند فروش منطقه‌ای ('+INTERVAL_LABEL+')';
+  $('regionHint').textContent='روند ۵ شهرستان پرفروش در بازه انتخابی، با اعمال فیلتر کارشناس و حذف مشتری';
+  if(!data.length || !data.some(d=>d.net || d.units)){
+    $('trend').innerHTML = '<div class="hint">داده‌ای برای نمایش روند در این بازه وجود ندارد.</div>';
+    $('weekCells').innerHTML = '';
+    return;
+  }
+  const W=900, H=290, ml=70, mr=70, mt=16, mb=44;
+  const iw=W-ml-mr, ih=H-mt-mb;
+  const maxN = Math.max(...data.map(d=>d.net), 1);
+  const maxU = Math.max(...data.map(d=>d.units), 1);
+  const n = data.length;
+  const X = i => ml + (n<=1 ? iw/2 : i*iw/(n-1));
+  const YN = v => mt + ih - (v/(maxN*1.15))*ih;
+  const YU = v => mt + ih - (v/(maxU*1.15))*ih;
+
+  const moneyUnit = maxN >= 1e9 ? 'میلیارد' : (maxN >= 1e6 ? 'میلیون' : 'هزار');
+  const div = maxN >= 1e9 ? 1e9 : (maxN >= 1e6 ? 1e6 : 1e3);
+
+  let g = '';
+  for(let i=0;i<=4;i++){
+    const y = mt + ih - i*ih/4;
+    const vN = maxN*1.15*i/4/div, vU = maxU*1.15*i/4;
+    g += `<line x1="${ml}" y1="${y}" x2="${ml+iw}" y2="${y}" stroke="rgba(255,255,255,.08)" stroke-width="1"/>`;
+    g += `<text x="${ml-10}" y="${y+4}" text-anchor="end" font-size="10.5" fill="#6d93a8">${vN.toFixed(vN<10?1:0)}</text>`;
+    g += `<text x="${ml+iw+10}" y="${y+4}" font-size="10.5" fill="#6d93a8">${Math.round(vU)}</text>`;
+  }
+  g += `<text x="${ml-10}" y="${mt-4}" text-anchor="end" font-size="10" fill="#8fb2c6">${moneyUnit} تومان</text>`;
+  g += `<text x="${ml+iw+10}" y="${mt-4}" font-size="10" fill="#8fb2c6">واحد</text>`;
+
+  const ptsN = data.map((d,i)=>[X(i), YN(d.net)]);
+  const ptsU = data.map((d,i)=>[X(i), YU(d.units)]);
+  const path = pts => pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  const area = path(ptsN) + ` L${X(n-1)},${mt+ih} L${X(0)},${mt+ih} Z`;
+
+  let xl = '';
+  for(let i=0;i<n;i++){
+    if(n>12 && i%Math.ceil(n/12)!==0 && i!==n-1) continue;
+    const lbl = shortDate(data[i].from);
+    xl += `<text x="${X(i)}" y="${mt+ih+22}" text-anchor="middle" font-size="10.5" fill="#6d93a8">${lbl}</text>`;
+  }
+
+  let hits = '';
+  const bw = iw/Math.max(n-1,1);
+  for(let i=0;i<n;i++){
+    const prev = i>0 ? data[i-1].net : null;
+    const dl = prev ? ((data[i].net-prev)/prev*100) : null;
+    hits += `<rect x="${X(i)-bw/2}" y="${mt}" width="${bw}" height="${ih}" fill="transparent">
+      <title>${data[i].label} — فروش: ${money(data[i].net)} | تعداد جزء: ${nf(Math.round(data[i].units))}${dl!==null?' | تغییر: '+(dl>=0?'+':'')+dl.toFixed(1)+'%':''}</title></rect>`;
+  }
+
+  const last = ptsN[ptsN.length-1];
+  const len = Math.ceil(iw*1.6);
+  const svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
+    <defs>
+      <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff8a3d" stop-opacity=".38"/>
+        <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    ${g}
+    <path d="${area}" fill="url(#areaG)"/>
+    <path d="${path(ptsU)}" fill="none" stroke="#2ec4b6" stroke-width="2.2" stroke-linejoin="round"
+          class="draw-anim" style="--len:${len}"/>
+    <path d="${path(ptsN)}" fill="none" stroke="#ff8a3d" stroke-width="2.8" stroke-linejoin="round"
+          class="neon-line draw-anim" style="--len:${len}"/>
+    ${ptsN.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#ff8a3d" stroke="#0d2a3a" stroke-width="2"/>`).join('')}
+    ${last?`<circle cx="${last[0]}" cy="${last[1]}" r="6" fill="#ff8a3d" stroke="#0d2a3a" stroke-width="2.5" class="neon-dot"/>`:''}
+    ${xl}
+    ${hits}
+  </svg>`;
+  $('trend').innerHTML = svg;
+
+  $('weekCells').innerHTML = data.map((d,i)=>{
+    const prev = i>0 ? data[i-1].net : null;
+    const dl = prev ? ((d.net-prev)/prev*100) : null;
+    const up = dl !== null && dl >= 0;
+    const col = dl === null ? '#8fb2c6' : (up ? '#3ddc97' : '#ff6b6b');
+    const arrow = dl === null ? '◆' : (up ? '▲' : '▼');
+    const wcol = dl === null ? '#4cc9f0' : (up ? '#2ec4b6' : '#ff8a3d');
+    return `<div class="wcell" style="--wc:${wcol}">
+      <div class="wk">${d.label}</div>
+      <div class="wv">${money(d.net)}</div>
+      <div class="wd" style="color:${col}">${arrow} ${dl===null?'بدون مبنای مقایسه':(dl>=0?'+':'')+dl.toFixed(1)+'٪ نسبت به بازه قبل'}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- products ---------- */
+function renderProducts(){
+  const rows = S().products;
+  const max = Math.max(...rows.map(r=>r.units)) || 1;
+  $('products').innerHTML = rows.map((r,i)=>`
+    <div class="li">
+      <div class="rank">${i+1}</div>
+      <div class="body">
+        <div class="t" title="${r.name}">${r.name}</div>
+        <div class="s">${money(r.net)} · ${nf(r.invoices)} فاکتور · سهم ${r.share.toFixed(1)}% از واحدها</div>
+        <div class="mini-track"><div class="mini-fill" style="width:${(r.units/max*100).toFixed(1)}%"></div></div>
+      </div>
+      <div class="v">${nf(Math.round(r.units))}<div class="s" style="text-align:left">واحد</div></div>
+    </div>`).join('');
+}
+
+/* ---------- donut ---------- */
+function renderDonut(){
+  const rows = S().categories;
+  const total = rows.reduce((a,b)=>a+b.net,0) || 1;
+  const R=78, r0=48, cx=85, cy=85;
+  let a = -Math.PI/2, svg = `<svg viewBox="0 0 170 170">`;
+  rows.forEach((row,i)=>{
+    const a2 = a + row.net/total*Math.PI*2;
+    const p = (ang,rad)=>[cx+rad*Math.cos(ang), cy+rad*Math.sin(ang)];
+    const [x1,y1]=p(a,R), [x2,y2]=p(a2,R), [x3,y3]=p(a2,r0), [x4,y4]=p(a,r0);
+    const lg = (a2-a) > Math.PI ? 1 : 0;
+    svg += `<path d="M${x1},${y1} A${R},${R} 0 ${lg} 1 ${x2},${y2} L${x3},${y3} A${r0},${r0} 0 ${lg} 0 ${x4},${y4} Z"
+             fill="${COLORS[i%COLORS.length]}" stroke="#0d2a3a" stroke-width="2">
+             <title>${row.name}: ${row.share.toFixed(1)}%</title></path>`;
+    a = a2;
+  });
+  const m = moneyParts(total);
+  svg += `<text x="85" y="80" text-anchor="middle" font-size="19" font-weight="900" fill="#eaf6fb">${m.n}</text>`;
+  svg += `<text x="85" y="98" text-anchor="middle" font-size="10" fill="#8fb2c6">${m.u}</text>`;
+  svg += '</svg>';
+  $('donut').innerHTML = svg;
+  $('dlegend').innerHTML = rows.map((row,i)=>`
+    <div class="dl"><i style="background:${COLORS[i%COLORS.length]}"></i>
+      <span class="n" title="${row.name}">${row.name}</span><span class="p">${row.share.toFixed(1)}%</span></div>`).join('');
+}
+
+/* ---------- insights / guide ---------- */
+function insightMonth(i){
+  if(i<0 || i>=MONTHS.length) return null;
+  if(EXCL.size) return aggRaw(i,VISITOR,EXCL);
+  return D.scopes[MONTHS[i]+'::'+VISITOR] || null;
+}
+function pctTxt(v){ return nf(v,1)+'٪'; }
+function medianOf(values){
+  const a=values.slice().sort((x,y)=>x-y), m=a.length>>1;
+  return a.length%2?a[m]:(a[m-1]+a[m])/2;
+}
+let _marketingKey='', _marketingData=null;
+function marketingDataset(){
+  initRaw();
+  const key=JSON.stringify([VISITOR,SCOPE,[...EXCL].sort()]);
+  if(_marketingData && key===_marketingKey) return _marketingData;
+  const vi=VISITOR==='all'?-1:D.meta.visitors.indexOf(VISITOR);
+  const end=SCOPE==='all'?MONTHS.length-1:MONTHS.indexOf(SCOPE);
+  const months=MONTHS.map(()=>({net:0,customers:new Map(),invoices:new Set(),categories:new Map(),cities:new Map()}));
+  const baskets=new Map(), history=new Map();
+  let negativeRows=0, selectedRows=0;
+  const sum=(map,k,v)=>map.set(k,(map.get(k)||0)+v);
+  for(const r of RAW.rows){
+    const [c,v,m,d,inv,p,net,units,disc,city]=r;
+    if((vi>=0 && v!==vi) || EXCL.has(D.customers[c].code) || m>end) continue;
+    const period=months[m];
+    period.net+=net; period.invoices.add(inv); sum(period.customers,c,net);
+    sum(period.categories,RAW.prodCat[p],net); sum(period.cities,city,net);
+    const id=m+'|'+inv;
+    if(!history.has(id)) history.set(id,{c,m,net:0,products:new Map()});
+    const order=history.get(id); order.net+=net; sum(order.products,p,net);
+    if(SCOPE==='all' || m===end){
+      baskets.set(id,order); selectedRows++; if(net<0 || units<0) negativeRows++;
+    }
+  }
+  const customers=new Map();
+  for(const order of history.values()){
+    if(order.net<=0) continue;
+    if(!customers.has(order.c)) customers.set(order.c,{c:order.c,net:0,frequency:0,first:order.m,last:order.m,months:new Set()});
+    const customer=customers.get(order.c);
+    customer.net+=order.net; customer.frequency++; customer.first=Math.min(customer.first,order.m);
+    customer.last=Math.max(customer.last,order.m); customer.months.add(order.m);
+  }
+  _marketingKey=key;
+  _marketingData={months,baskets,customers,end,negativeRows,selectedRows};
+  return _marketingData;
+}
+function shapleyRevenue(before,after){
+  const contribution=[0,0,0], permutations=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+  const product=a=>a.reduce((s,v)=>s*v,1);
+  for(const order of permutations){
+    const state=before.slice();
+    for(const factor of order){
+      const previous=product(state); state[factor]=after[factor];
+      contribution[factor]+=(product(state)-previous)/permutations.length;
+    }
+  }
+  return contribution;
+}
+function customerRevenueBridge(data,index){
+  const before=data.months[index-1], after=data.months[index];
+  const result={newNet:0,reactivatedNet:0,absentNet:0,sharedDelta:0,newCount:0,reactivatedCount:0,absentCount:0,sharedCount:0};
+  for(const [c,net] of after.customers){
+    if(before.customers.has(c)){
+      result.sharedDelta+=net-before.customers.get(c); result.sharedCount++;
+    } else {
+      const earlier=data.months.slice(0,index-1).some(m=>m.customers.has(c));
+      if(earlier){result.reactivatedNet+=net; result.reactivatedCount++;}
+      else {result.newNet+=net; result.newCount++;}
+    }
+  }
+  for(const [c,net] of before.customers){
+    if(!after.customers.has(c)){result.absentNet+=net; result.absentCount++;}
+  }
+  result.delta=after.net-before.net;
+  return result;
+}
+function wilsonInterval(success,total){
+  if(!total) return [0,0];
+  const p=success/total,z=1.96,denom=1+z*z/total;
+  const center=(p+z*z/(2*total))/denom;
+  const half=z*Math.sqrt(p*(1-p)/total+z*z/(4*total*total))/denom;
+  return [Math.max(0,center-half)*100,Math.min(1,center+half)*100];
+}
+function matureCohorts(data,horizon){
+  const cohorts=[];
+  const firstMonth=new Map();
+  data.months.forEach((month,index)=>month.customers.forEach((net,customer)=>{
+    if(net>0 && !firstMonth.has(customer)) firstMonth.set(customer,index);
+  }));
+  for(let first=0;first+horizon<=data.end;first++){
+    const members=[...firstMonth].filter(([,month])=>month===first).map(([customer])=>customer);
+    if(!members.length) continue;
+    const returned=members.filter(customer=>data.months.slice(first+1,first+horizon+1)
+      .some(month=>(month.customers.get(customer)||0)>0)).length;
+    cohorts.push({first,total:members.length,returned,rate:returned/members.length*100,interval:wilsonInterval(returned,members.length)});
+  }
+  return cohorts;
+}
+function basketAssociation(data){
+  const orders=[...data.baskets.values()].filter(o=>o.net>0);
+  if(orders.length<30) return null;
+  const counts=new Map();
+  for(const o of orders) for(const [p,net] of o.products) if(net>0) counts.set(p,(counts.get(p)||0)+1);
+  // Limit the search, while keeping all positive orders in the denominators.
+  const top=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,40).map(x=>x[0]), allowed=new Set(top), pairs=new Map();
+  let single=0, breadth=0;
+  for(const o of orders){
+    const products=[...o.products].filter(([p,n])=>n>0).map(([p])=>p);
+    breadth+=products.length; if(products.length===1) single++;
+    const candidates=products.filter(p=>allowed.has(p)).sort((a,b)=>a-b);
+    for(let i=0;i<candidates.length;i++) for(let j=i+1;j<candidates.length;j++){
+      const id=candidates[i]+'|'+candidates[j]; pairs.set(id,(pairs.get(id)||0)+1);
+    }
+  }
+  const ranked=[...pairs].map(([id,joint])=>{
+    const [a,b]=id.split('|').map(Number), n=orders.length;
+    return {a,b,joint,support:joint/n*100,confidence:joint/counts.get(a)*100,lift:joint*n/(counts.get(a)*counts.get(b))};
+  }).filter(p=>p.joint>=5 && p.support>=5 && p.lift>=1.2)
+    .sort((a,b)=>b.joint-a.joint || b.lift-a.lift);
+  return {orders:orders.length,single,meanBreadth:breadth/orders.length,pair:ranked[0]||null,searched:top.length,products:counts.size};
+}
+function behavioralFindings(add){
+  const data=marketingDataset(), index=data.end;
+  const trusted=D.meta.invoice_ids_complete!==false;
+  const recurring=D.meta.business_model==='recurring', horizon=D.meta.purchase_cycle_months||1;
+  if(!trusted) add('invoice-quality','watch','کیفیت داده','بخشی از شناسه‌های فاکتور بازسازی شده‌اند.',
+    'شماره فاکتور خالی در ورودی وجود دارد؛ تحلیل سفارش، هم‌خریدی و تکرار خرید غیرفعال شد.',
+    'شناسه یکتای فاکتور را در فایل مبنا تکمیل و گزارش را دوباره تولید کنید.');
+  if(data.negativeRows) add('negative-rows','info','کیفیت داده','ردیف‌های منفی در این فیلتر وجود دارند.',
+    nf(data.negativeRows)+' ردیف از '+nf(data.selectedRows)+' ردیف مبلغ یا تعداد منفی دارند؛ این ردیف‌ها در فروش خالص باقی مانده‌اند.',
+    'ماهیت برگشت یا اصلاح سند را بررسی کنید؛ مبلغ منفی به‌تنهایی نرخ مرجوعی را مشخص نمی‌کند.');
+  if(MONTHS.length>1) add('period-coverage','info','دامنه تحلیل','مقایسه دوره‌ها به کامل بودن داده وابسته است.',
+    'بازه گزارش '+INTERVAL_LABEL+' است. نبود تراکنش به معنی تعطیلی، نبود تقاضا یا تکمیل بازه نیست؛ تاریخچه پیش از فایل در دسترس نیست. هفته‌های مرزی فقط داده ماه‌های انتخابی را دارند و بازه سوم ۱۰روزه تا پایان ماه ادامه دارد.',
+    'پیش از تصمیم، کامل بودن استخراج و روزهای کاری دو دوره را کنترل کنید. رشد مبلغ فروش به‌تنهایی رشد حجم یا رشد واقعی پس از تورم نیست.');
+  if(index>0){
+    const previous=data.months[index-1], current=data.months[index];
+    const bridge=customerRevenueBridge(data,index);
+    add('customer-revenue-bridge','info','منشأ تغییر فروش','پل تغییر فروش مشتریان در دو دوره اخیر',
+      MONTHS[index-1]+' ← '+MONTHS[index]+': تغییر کل '+money(bridge.delta)+
+      '؛ تازه‌مشاهده‌شده '+money(bridge.newNet)+' ('+nf(bridge.newCount)+' مشتری)، بازگشتی '+money(bridge.reactivatedNet)+
+      ' ('+nf(bridge.reactivatedCount)+')، فروش قبلی افراد بدون تراکنش بعدی '+money(bridge.absentNet)+
+      ' ('+nf(bridge.absentCount)+')، تغییر مشتریان مشترک '+money(bridge.sharedDelta)+' ('+nf(bridge.sharedCount)+').',
+      'مشتریان مشترکِ افت‌کرده و حساب‌های بدون سفارش دوره بعد را جداگانه پیگیری کنید. «تازه» فقط در همین فایل و فیلتر است؛ نبود سفارش یک دوره، ریزش قطعی نیست.');
+    if(trusted && previous.net>0 && current.net>0 && previous.invoices.size && current.invoices.size && previous.customers.size && current.customers.size){
+      const factors=m=>[m.customers.size,m.invoices.size/m.customers.size,m.net/m.invoices.size];
+      const parts=shapleyRevenue(factors(previous),factors(current));
+      add('revenue-factor-decomposition','info','تجزیه فروش','سهم سه عامل در تغییر مبلغ فروش',
+        'مشتری فعال: '+money(parts[0])+'؛ فاکتور به ازای مشتری: '+money(parts[1])+
+        '؛ میانگین مبلغ فاکتور: '+money(parts[2])+'. جمع: '+money(parts.reduce((s,x)=>s+x,0))+'.',
+        'عامل با سهم منفی بزرگ‌تر را برای بررسی اولویت دهید. تقسیم تغییر با روش Shapley است؛ متوسط مبلغ فاکتور شامل تغییر قیمت و ترکیب سبد است و اثر علّی را نشان نمی‌دهد.');
+    }
+    for(const [dimension,label,names] of [['categories','گروه محصول',RAW.cats],['cities','منطقه',RAW.cities]]){
+      const pos=m=>[...m[dimension]].filter(([k,n])=>n>0), left=pos(previous), right=pos(current);
+      const lsum=left.reduce((s,x)=>s+x[1],0), rsum=right.reduce((s,x)=>s+x[1],0);
+      if(!lsum || !rsum || Math.max(left.length,right.length)<2) continue;
+      const lm=new Map(left), rm=new Map(right);
+      const shifts=[...new Set([...lm.keys(),...rm.keys()])].map(k=>({k,change:((rm.get(k)||0)/rsum-(lm.get(k)||0)/lsum)*100}))
+        .filter(x=>names[x.k] && names[x.k]!=='نامشخص').sort((a,b)=>Math.abs(b.change)-Math.abs(a.change));
+      if(shifts.length && Math.abs(shifts[0].change)>=10){
+        const shift=shifts[0];
+        add('mix-shift-'+dimension,'watch','ترکیب فروش','ترکیب فروش '+label+' تغییر کرده است.',
+          'سهم «'+names[shift.k]+'» در '+MONTHS[index]+' نسبت به '+MONTHS[index-1]+' '+nf(shift.change,1)+
+          ' واحد درصد تغییر کرده است؛ مبنا فروش خالص مثبت هر '+label+' است. آستانه غربالگری: ۱۰ واحد درصد.',
+          'مبلغ مطلق و سفارش‌های بزرگ همان بخش را بررسی کنید؛ تغییر سهم داخلی، افزایش سهم بازار یا تغییر ترجیح مشتری را اثبات نمی‌کند.');
+      }
+    }
+  }
+  if(SCOPE==='all'){
+    if(recurring && D.meta.consecutive_months && MONTHS.length>horizon){
+      const cohorts=matureCohorts(data,horizon);
+      const lines=cohorts.map(c=>MONTHS[c.first]+': '+nf(c.returned)+' از '+nf(c.total)+' ('+pctTxt(c.rate)+
+        '؛ بازه ویلسون ۹۵٪ '+pctTxt(c.interval[0])+' تا '+pctTxt(c.interval[1])+')');
+      if(lines.length) add('equal-window-cohorts','info','بازگشت مشتری','بازگشت کوهورت‌ها با فرصت مشاهده برابر',
+        'پنجره بازگشت '+nf(horizon)+' ماه پس از ماه اولین مشاهده: '+lines.join('؛ ')+'.',
+        'کوهورت‌های تازه فاقد فرصت کامل از محاسبه کنار گذاشته شده‌اند. ماه اول می‌تواند مشتری قدیمی داشته باشد؛ بازه ویلسون با فرض استقلال مشتریان است و تفاوت این درصدها آزمون اثر کمپین نیست.');
+    } else add('repeat-eligibility','info','رفتار خرید','شاخص تأخیر خرید فعال نشد.',
+      recurring
+        ?'به گزارش ماهانه، '+nf(horizon)+' ماه چرخه انتخابی، ماه‌های متوالی و پنجره مشاهده کامل نیاز است؛ هفته یا بازه ۱۰روزه معادل ماه نیست.'
+        :'چرخه خرید برای این مدل کسب‌وکار مشخص نشده؛ نرخ تکرار یا ریزش با آستانه عمومی تفسیر نمی‌شود.',
+      'اگر بازخرید برای این مدل معنا دارد، الگو و چرخه مورد انتظار را در تنظیمات تعیین کنید.');
+    const people=trusted?[...data.customers.values()]:[];
+    if(people.length>=10 && MONTHS.length>=3 && D.meta.consecutive_months){
+      const quantile=(values,p)=>{const a=values.slice().sort((a,b)=>a-b); return a[Math.floor((a.length-1)*p)];};
+      const moneyCut=quantile(people.map(c=>c.net),.75), frequencyCut=quantile(people.map(c=>c.frequency),.5);
+      const selected=people.filter(c=>c.net>=moneyCut && c.frequency>=Math.max(2,frequencyCut) &&
+        index-c.last>0 && (!recurring || index-c.last>=horizon));
+      if(selected.length) add('rfm-followup',recurring?'opportunity':'info','RFM نسبی',
+        recurring?'مشتریان ارزشمندِ بدون سفارش پس از چرخه مورد انتظار':'مشتریان ارزشمندِ بدون سفارش در آخرین دوره',
+        nf(selected.length)+' مشتری با مبلغ خرید حداقل چارک سوم ('+money(moneyCut)+') و حداقل '+nf(Math.max(2,frequencyCut))+
+        ' سفارش مثبت؛ فاصله زمانی '+(recurring?'حداقل چرخه '+nf(horizon)+'ماهه':'دست‌کم یک دوره، بدون فرض چرخه')+'؛ '+
+        selected.slice().sort((a,b)=>b.net-a.net).slice(0,5).map(c=>D.customers[c.c].name+' ('+nf(index-c.last)+' ماه از آخرین ماه خرید)').join('، ')+'.',
+        recurring?'چرخه انتخابی '+nf(horizon)+' ماه است. مرزها نسبی به همین سبدند؛ ماه آخر ممکن است ناقص باشد و این فهرست ریزش قطعی یا ارزش طول عمر را نشان نمی‌دهد.'
+          :'فاصله زمانی صرفاً توصیفی است و به معنی تأخیر یا ریزش نیست؛ اگر بازخرید در این مدل معنا دارد، چرخه واقعی را مشخص کنید.');
+    }
+  }
+  if(trusted){
+    const basket=basketAssociation(data);
+    if(basket){
+      add('basket-breadth','info','سبد خرید','گستره محصول در سفارش‌های مثبت',
+        nf(basket.orders)+' فاکتور مثبت؛ متوسط '+nf(basket.meanBreadth,2)+' کالای متمایز در هر سفارش؛ '+
+        pctTxt(basket.single/basket.orders*100)+' سفارش تک‌محصولی.',
+        'برای پیشنهاد مکمل، تناسب نیاز مشتری و محصول را بررسی کنید؛ تک‌محصولی بودن به‌تنهایی نقطه ضعف نیست. تعداد واحد اقلام ناهمگون با هم مقایسه نشده است.');
+      const pair=basket.pair;
+      if(pair) add('basket-association','opportunity','هم‌خریدی','یک زوج محصول برای آزمایش پیشنهاد مکمل شناسایی شد.',
+        '«'+RAW.prods[pair.a]+'» و «'+RAW.prods[pair.b]+'»: '+nf(pair.joint)+' سفارش مشترک؛ Support='+pctTxt(pair.support)+
+         '؛ Confidence (احتمال خرید «'+RAW.prods[pair.b]+'» در سفارش‌های شامل «'+RAW.prods[pair.a]+'»)='+pctTxt(pair.confidence)+'؛ Lift='+nf(pair.lift,2)+
+        '. جست‌وجو بین '+nf(basket.searched)+' قلم پرتکرار از '+nf(basket.products)+' قلم؛ حداقل ۵ هم‌خرید، ۵٪ پشتیبانی و Lift≥۱٫۲.',
+        'پیشنهاد مکمل را روی نمونه مستقل و با گروه شاهد آزمایش کنید؛ انتخاب از چند زوج و همبستگی سفارش‌ها اثبات افزایش فروش یا سود نیست.');
+    }
+  }
+}
+function marketingFindings(a){
+  const out=[], seen=new Set();
+  const rank={risk:5,watch:4,opportunity:3,positive:2,info:1};
+  const add=(id,level,area,title,evidence,action)=>{
+    if(seen.has(id)) return;
+    seen.add(id); out.push({id,level,area,title,evidence,action,rank:rank[level]||0});
+  };
+  a=a||zeroAgg();
+  const cc=a.customer_concentration || {};
+
+  if(!a.customers){
+    add('empty','info','داده','در این فیلتر داده‌ای برای تحلیل وجود ندارد.',
+        'فیلتر ماه، کارشناس یا مشتری را بررسی کنید.','');
+    return out;
+  }
+  behavioralFindings(add);
+  if(!D.meta.has_dates){
+    add('no-date','info','کیفیت داده','تحلیل زمانی به ستون تاریخ واقعی دسترسی ندارد.',
+        'مقایسه ماهانه از ستون ماه ممکن است؛ اما تاریخ‌های روزانه/هفتگی از فایل قابل اثبات نیستند.',
+        'برای تحلیل هفتگی دقیق، ستون تاریخ فاکتور را نگاشت کنید.');
+  }
+  if(a.customers<IT.min_customers_for_concentration || a.invoices<20){
+    add('small-sample','info','کیفیت داده','نمونهٔ این فیلتر برای نتیجه‌گیری دربارهٔ تمرکز کوچک است.',
+        nf(a.customers)+' مشتری و '+nf(a.invoices)+' فاکتور در محاسبه حضور دارند؛ درصدها را با احتیاط بخوانید.',
+        'برای مقایسهٔ باثبات‌تر، بازهٔ زمانی یا نمونهٔ داده را گسترش دهید.');
+  }
+
+  if(cc.positive_entities>=IT.min_customers_for_concentration && cc.total>0 &&
+     (cc.top5_pct>=IT.customer_top5_watch_pct || cc.top1_pct>=IT.customer_top1_high_pct)){
+    const level=cc.top5_pct>=IT.customer_top5_high_pct || cc.top1_pct>=IT.customer_top1_high_pct?'risk':'watch';
+    const scope=VISITOR==='all'?'کل سبد مشتریان':'سبد این کارشناس';
+    const leaders=(cc.top||[]).slice(0,3).map(x=>x.name+' ('+pctTxt(x.share)+')').join('، ');
+    add('customer-concentration',level,'مشتری','تمرکز فروش در چند مشتری اول بالاست.',
+        scope+': پنج مشتری اول '+pctTxt(cc.top5_pct)+' و مشتری اول '+pctTxt(cc.top1_pct)+
+        ' از فروش خالص مثبت را تشکیل می‌دهند. HHI='+nf(cc.hhi,0)+'؛ تعداد مؤثر تقریبی '+nf(cc.effective_entities,1)+'. '+
+        'آستانه بررسی '+pctTxt(IT.customer_top5_watch_pct)+'؛ سطح شدیدتر '+pctTxt(IT.customer_top5_high_pct)+' یا مشتری اول ≥'+pctTxt(IT.customer_top1_high_pct)+'. '+
+        (leaders?' سه مشتری اول: '+leaders+'.':''),
+        'برای مشتریان کلیدی برنامهٔ حفظ و جایگزینی بسازید؛ افت یک حساب بزرگ را جداگانه در سناریوی فروش بسنجید.');
+  }
+
+  if(VISITOR==='all' && Array.isArray(a.visitor_portfolios)){
+    const risky=a.visitor_portfolios.filter(x=>x.customer_concentration &&
+      x.customer_concentration.positive_entities>=IT.min_customers_for_concentration &&
+      x.customer_concentration.top5_pct>=IT.customer_top5_watch_pct)
+      .sort((x,y)=>y.customer_concentration.top5_pct-x.customer_concentration.top5_pct).slice(0,3);
+    risky.forEach((x,i)=>{
+      const q=x.customer_concentration;
+      const level=q.top5_pct>=IT.customer_top5_high_pct?'risk':'watch';
+      const tops=(q.top||[]).slice(0,5).map(y=>y.name+' ('+pctTxt(y.share)+')').join('، ');
+      add('rep-portfolio-'+i,level,'سبد کارشناس','وابستگی سبد مشتریِ '+x.visitor+' نیازمند بررسی است.',
+          nf(q.entities)+' مشتری؛ پنج حساب اول '+pctTxt(q.top5_pct)+' و حساب اول '+pctTxt(q.top1_pct)+
+          ' از فروش مثبت همین کارشناس را دارند.'+(tops?' مشتریان اول: '+tops+'.':''),
+          'برنامهٔ حفظ حساب‌های اصلی را با توسعهٔ مشتریان کم‌سهم‌تر متوازن کنید؛ این درصدها سهم سبد همین کارشناس‌اند، نه سهم کل شرکت.');
+    });
+  }
+
+  if(VISITOR==='all' && a.visitor_concentration?.positive_entities>=6 &&
+     a.visitor_concentration.effective_entities/a.visitor_concentration.positive_entities<.6){
+    add('team-concentration','watch','تیم فروش','توزیع فروش مثبت بین کارشناسان نامتوازن است.',
+        'تعداد مؤثر '+nf(a.visitor_concentration.effective_entities,1)+' در برابر '+
+        nf(a.visitor_concentration.positive_entities)+' کارشناس دارای فروش مثبت؛ نسبت تعداد مؤثر کمتر از ۶۰٪ است (غربالگری داخلی، نه حد ریسک استاندارد).',
+        'وابستگی به افراد کلیدی، پوشش مشتری و انتقال دانش را برای تداوم فروش بررسی کنید.');
+  }
+
+  if(cc.positive_entities>=30 && cc.effective_entities/cc.positive_entities>=.65){
+    add('customer-balance','positive','توزیع مشتری','فروش مثبت بین مشتریان نسبتاً پخش شده است.',
+      'تعداد مؤثر '+nf(cc.effective_entities,1)+' در برابر '+nf(cc.positive_entities)+' مشتری با فروش مثبت؛ نسبت تعداد مؤثر به کل '+pctTxt(cc.effective_entities/cc.positive_entities*100)+'. آستانه توصیفی این قاعده ۶۵٪ است.',
+      'توزیع فروش را در دوره بعد نیز پایش کنید؛ این شاخص به‌تنهایی کیفیت رابطه یا سودآوری مشتریان را نمی‌سنجد.');
+  }
+
+  if(a.pareto && a.pareto.n_products>=10 &&
+     a.pareto.p80_share<=20){
+    add('pareto-products','opportunity','ترکیب محصول','فروش محصولی به تعداد کمی قلم وابسته است.',
+        nf(a.pareto.p80_products)+' از '+nf(a.pareto.n_products)+' کالا ('+
+        pctTxt(a.pareto.p80_share)+') دست‌کم ۸۰٪ مجموع فروش خالص مثبت کالاها را می‌سازند.',
+        'تأمین، جایگزین‌پذیری و برنامهٔ فروش کالاهای اصلی را بررسی کنید؛ این تحلیل به‌تنهایی موجودی یا حاشیه سود را نشان نمی‌دهد.');
+  }
+  const pc=a.product_concentration||{};
+  if(pc.positive_entities>=10 && pc.top1_pct>=IT.top_product_watch_pct){
+    add('single-product','watch','ترکیب محصول','یک کالا سهم بزرگی از فروش مثبت دارد.',
+        'کالای «'+(pc.top?.[0]?.name||'')+'» '+pctTxt(pc.top1_pct)+' از فروش مثبت کالاها را دارد؛ '+nf(pc.positive_entities)+' کالای دارای فروش مثبت؛ آستانه غربالگری '+pctTxt(IT.top_product_watch_pct)+'.',
+        'ریسک وابستگی و امکان تنوع سبد را همراه با اطلاعات موجودی و سود بررسی کنید.');
+  }
+  const kc=a.category_concentration||{};
+  if(kc.positive_entities>=3 && kc.top1_pct>=IT.top_category_watch_pct){
+    add('category-concentration','watch','ترکیب گروه','فروش بین گروه‌های کالایی/خدمتی متوازن نیست.',
+        'گروه «'+(kc.top?.[0]?.name||'')+'» '+pctTxt(kc.top1_pct)+' از فروش مثبت را تشکیل می‌دهد؛ آستانه غربالگری '+pctTxt(IT.top_category_watch_pct)+'.',
+        'این تمرکز را با هدف تنوع، ظرفیت تأمین و راهبرد محصول مقایسه کنید؛ سهم بازار از این داده معلوم نیست.');
+  }
+  const gc=a.city_concentration||{};
+  if(gc.positive_entities>=4 && gc.top1_pct>=IT.top_city_watch_pct){
+    add('geo-concentration','watch','جغرافیا','فروش منطقه‌ای روی یک شهرستان متمرکز است.',
+        'شهرستان «'+(gc.top?.[0]?.name||'')+'» '+pctTxt(gc.top1_pct)+' از فروش مثبت منطقه‌ای را دارد؛ '+nf(gc.positive_entities)+' شهرستان دارای فروش مثبت؛ آستانه غربالگری '+pctTxt(IT.top_city_watch_pct)+'.',
+        'پایداری فروش این منطقه را پایش و برای ارزیابی فرصت سایر مناطق، اندازهٔ بازار/پوشش هدف را نیز وارد کنید.');
+  }
+
+  if(a.customers>=IT.min_customers_for_rate && a.disc_rate>=IT.discount_watch_pct){
+    const level=a.disc_rate>=IT.discount_high_pct?'watch':'info';
+    add('discount-intensity',level,'قیمت‌گذاری','نسبت تخفیف به فروش ناخالص بالاست و نیاز به ارزیابی دارد.',
+        'نرخ تخفیف مؤثر '+pctTxt(a.disc_rate)+' است؛ آستانه غربالگری '+pctTxt(IT.discount_watch_pct)+' و بررسی شدیدتر از '+pctTxt(IT.discount_high_pct)+' به بالاست. این شاخص به‌تنهایی نشان نمی‌دهد تخفیف سودآور بوده یا علت تغییر فروش است.',
+        'اثر تخفیف را با حاشیهٔ سود، نرخ تبدیل یا گروه کنترل بسنجید؛ در نبود بهای تمام‌شده دربارهٔ سود نتیجه‌گیری نکنید.');
+  }
+
+  const ix=SCOPE==='all'?MONTHS.length-1:MONTHS.indexOf(SCOPE);
+  if(ix>0 && D.meta.consecutive_months){
+    const now=SCOPE==='all'?insightMonth(MONTHS.length-1):a;
+    const prev=insightMonth(ix-1);
+    if(now && prev && prev.net>0 && now.net>0 && D.meta.invoice_ids_complete!==false &&
+       now.invoices>=10 && prev.invoices>=10){
+      const g=(now.net-prev.net)/prev.net*100;
+      const gi=(now.invoices-prev.invoices)/prev.invoices*100;
+      const ga=prev.aov?(now.aov-prev.aov)/prev.aov*100:0;
+      if(g<=IT.growth_drop_pct){
+        let driver='تعداد فاکتور ('+pctTxt(gi)+') و میانگین مبلغ فاکتور ('+pctTxt(ga)+') هر دو تغییر کرده‌اند.';
+        if(gi<ga-5) driver='افت تعداد فاکتور ('+pctTxt(gi)+') از افت میانگین مبلغ فاکتور ('+pctTxt(ga)+') بیشتر بوده است.';
+        else if(ga<gi-5) driver='افت میانگین مبلغ فاکتور ('+pctTxt(ga)+') از افت تعداد فاکتور ('+pctTxt(gi)+') بیشتر بوده است.';
+        add('revenue-decline','watch','روند فروش','افت فروش از آستانه غربالگری عبور کرده است.',
+            MONTHS[ix]+' نسبت به '+MONTHS[ix-1]+' '+pctTxt(g)+'؛ '+driver+' آستانه: '+pctTxt(IT.growth_drop_pct)+'؛ آزمون معناداری آماری انجام نشده است.',
+            'تعداد مشتری فعال، نرخ سفارش و میانگین فاکتور را جداگانه بررسی کنید؛ مقایسهٔ دو ماه علت افت را اثبات نمی‌کند.');
+      } else if(g>=IT.growth_good_pct){
+        add('revenue-growth','positive','روند فروش','رشد فروش از آستانه غربالگری عبور کرده است.',
+            MONTHS[ix]+' نسبت به '+MONTHS[ix-1]+' '+pctTxt(g)+' تغییر کرده؛ آستانه غربالگری '+pctTxt(IT.growth_good_pct)+'؛ تعداد فاکتور '+pctTxt(gi)+' و میانگین مبلغ فاکتور '+pctTxt(ga)+' تغییر داشته‌اند.',
+            'بررسی کنید رشد از جذب مشتری، تکرار سفارش یا مبلغ سفارش آمده و آیا در دورهٔ بعد تداوم دارد.');
+      }
+      if(now.disc_rate-prev.disc_rate>=3 && g<0){
+        add('discount-and-decline','watch','قیمت‌گذاری','هم‌زمان با افت فروش، نرخ تخفیف افزایش یافته است.',
+            'نرخ تخفیف '+pctTxt(prev.disc_rate)+' به '+pctTxt(now.disc_rate)+' رسیده (حداقل ۳ واحد درصد افزایش) و فروش '+pctTxt(g)+' تغییر کرده؛ هم‌زمانی به معنی رابطهٔ علت‌ومعلولی نیست.',
+            'تخفیف‌ها را بر اساس مشتری/کالا و سود ناخالص تفکیک کنید و از تعمیم نتیجهٔ این دو ماه پرهیز کنید.');
+      }
+    }
+  }
+
+  if(SCOPE==='all' && D.meta.consecutive_months && MONTHS.length>=6){
+    const vals=MONTHS.map((_,i)=>insightMonth(i)).filter(Boolean).map(x=>x.net);
+    if(vals.length>=4 && vals.every(x=>x>0)){
+      const mean=vals.reduce((s,x)=>s+x,0)/vals.length;
+      const cv=Math.sqrt(vals.reduce((s,x)=>s+(x-mean)**2,0)/vals.length)/mean;
+      if(cv>=IT.monthly_cv_watch){
+        add('monthly-variation','info','تغییرپذیری ماهانه','فروش ماهانه در دوره مشاهده‌شده تغییرپذیری دارد.',
+            'ضریب تغییرات خام فروش در '+nf(vals.length)+' ماه '+nf(cv,2)+' است؛ حد غربالگری '+nf(IT.monthly_cv_watch,2)+'. روند، تورم و ترکیب فروش در این مقدار دخیل‌اند؛ '+
+            'این معیار به‌تنهایی فصلی‌بودن یا علت تغییر را مشخص نمی‌کند.',
+            'برای تشخیص فصل‌پذیری، همین ماه‌ها را با دوره‌های هم‌فصل سال‌های قبل مقایسه کنید.');
+      }
+    }
+  }
+
+
+
+  if(!out.length){
+    add('balanced','positive','جمع‌بندی','در شاخص‌های بررسی‌شده هشدار پرشدت دیده نشد.',
+        'این به معنی نبود ریسک نیست؛ فقط آستانه‌های غربالگری گزارش‌شده فعال نشده‌اند.',
+        'پایش دوره‌ای را ادامه دهید و برای سود، هدف و سهم بازار دادهٔ مبنا اضافه کنید.');
+  }
+  return out.sort((x,y)=>y.rank-x.rank);
+}
+function escHtml(v){
+  return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function renderInsights(){
+  const s = S();
+  let hint = 'تشخیص قاعده‌محور از دادهٔ فعلی؛ شامل ریسک‌ها، فرصت‌ها و نشانه‌های مثبت — نه نتیجه‌گیری علّی';
+  if(SCOPE==='all') hint += ' · '+MONTHS.length+' بازه '+INTERVAL_LABEL;
+  else hint += ' · '+SCOPE;
+  if(VISITOR !== 'all') hint += ' · کارشناس: ' + VISITOR;
+  $('ins-hint').textContent = hint;
+  const findings=marketingFindings(s);
+  const labels={risk:'ریسک',watch:'نیازمند بررسی',opportunity:'فرصت',positive:'نکته مثبت',info:'اطلاع'};
+  const counts={risk:0,watch:0,opportunity:0,positive:0,info:0};
+  findings.forEach(x=>counts[x.level]=(counts[x.level]||0)+1);
+  const summary=`<div class="ins-summary"><span>یافته‌های اولویت‌دار:</span>`+
+    Object.keys(labels).filter(k=>counts[k]).map(k=>`<span class="ins-count">${labels[k]}: ${counts[k]}</span>`).join('')+
+    `<span>همه ${nf(findings.length)} یافته معتبر این فیلتر</span></div>`;
+  const cards=findings.map(f=>`<article class="ins-card ${f.level}">
+    <span class="ins-tag">${labels[f.level]||'اطلاع'} · ${escHtml(f.area)}</span>
+    <h4>${escHtml(f.title)}</h4>
+    <p class="ins-evidence">${escHtml(f.evidence)}</p>
+    ${f.action?`<p class="ins-action"><b>اقدام پیشنهادی:</b> ${escHtml(f.action)}</p>`:''}
+  </article>`).join('');
+  $('insights').innerHTML=summary+cards;
+  $('insCaveat').textContent='حدود تفسیر: آستانه‌ها برای غربالگری‌اند و باید با مدل کسب‌وکار سنجیده شوند. از ستون‌های فروش به‌تنهایی نمی‌توان سود/حاشیه سود، بازده کمپین، سهم بازار یا علت تغییر فروش را نتیجه گرفت؛ این موارد به بهای تمام‌شده، هزینهٔ بازاریابی، اندازهٔ بازار و دادهٔ کامل‌تر نیاز دارند.';
+}
+function renderGuide(){
+  $('guide').innerHTML = D.guide.map(g=>`<div class="g"><div class="t">${g.name}</div><div class="d">${g.def}</div></div>`).join('');
+}
+
+/* ---------- meta ---------- */
+function renderMeta(){
+  if(D.meta.title) document.title = D.meta.title;
+  $('period').textContent = D.meta.period;
+  $('banner-sub').innerHTML =
+    `دوره ${D.meta.period} · ${nf(D.meta.rows)} ردیف فاکتور · ${nf(D.meta.invoices_total)} فاکتور · ` +
+    `${nf(D.meta.total_customers)} مشتری · ${nf(D.meta.products_count)} کالای متفاوت · بازه ${INTERVAL_LABEL}`;
+  if(D.meta.note){
+    const warnings=(D.meta.warnings||[]).length
+      ? `<div class="data-warnings"><b>محدودیت یا هشدار داده:</b><ul>${D.meta.warnings.map(w=>`<li>${escHtml(w)}</li>`).join('')}</ul></div>` : '';
+    $('note').innerHTML = D.meta.note + warnings;
+    return;
+  }
+  const sheet = D.meta.sheet ? ` — شیت «${D.meta.sheet}»` : '';
+  const excl = (D.meta.excluded_visitors && D.meta.excluded_visitors.length)
+    ? ` ویزیتورهای «${D.meta.excluded_visitors.join('»، «')}» از داده‌ها حذف شده‌اند.` : '';
+  const rial = D.meta.source_currency === 'ریال';
+  const conv = rial
+    ? 'مبالغ خام فایل به <b>ریال</b> ثبت شده و برای این گزارش به <b>تومان</b> تبدیل شده است؛ '
+    : '';
+  const div = rial ? ' ÷ ۱۰' : '';
+  const priceMode = D.meta.price_mode === 'unit'
+    ? ' مبلغ هر ردیف از حاصل‌ضرب «قیمت واحد × تعداد» محاسبه شده است.' : '';
+  $('note').innerHTML =
+    `منبع داده: <b>${D.meta.source}</b>${sheet}. ستون تعداد، مبنای واحد فروخته‌شده است. ${conv}` +
+    `فروش خالص = (مبلغ کل − تخفیف)${div}.${priceMode}${excl}`;
+}
+
+/* ---------- روند خرید مشتریان ---------- */
+const M_COL = ['#2ec4b6','#4cc9f0','#ff8a3d','#ffd166','#9d8cff','#3ddc97','#ff6b9d','#8fb2c6','#f4a261','#90be6d','#b388eb','#48cae4'];
+
+function renderCustLegend(){
+  $('custLegend').innerHTML = MONTHS.map((m,i)=>
+    `<span><i style="background:${M_COL[i%M_COL.length]}"></i>${m}</span>`).join('');
+}
+
+function monthCells(months, max){
+  return months.map((v,i)=>`
+    <div class="cell">
+      <div class="track"><div class="fill" style="width:${max?(v/max*100).toFixed(1):0}%;background:${M_COL[i%M_COL.length]}"></div></div>
+      <div class="amt">${v ? money(v) : '—'}</div>
+    </div>`).join('');
+}
+
+function sparkline(c){
+  const byDay = {};
+  c.history.forEach(h => { byDay[h[0]] = (byDay[h[0]] || 0) + h[1]; });
+  const days = Object.keys(byDay).map(Number).sort((a,b)=>a-b);
+  if(!days.length) return '';
+  const W=880, H=130, ml=10, mt=12, mb=26;
+  const max = Math.max(...days.map(d=>byDay[d])) || 1;
+  const mn = days[0], mx = days[days.length-1];
+  const X = d => ml + (mx===mn ? (W-2*ml)/2 : (d-mn)/(mx-mn))*(W-2*ml);
+  const Y = v => mt + (H-mt-mb) - (v/(max*1.12))*(H-mt-mb);
+  const path = days.map((d,i)=>(i?'L':'M')+X(d).toFixed(1)+','+Y(byDay[d]).toFixed(1)).join(' ');
+  const area = path + ` L${X(mx).toFixed(1)},${H-mb} L${X(mn).toFixed(1)},${H-mb} Z`;
+
+  let dec = '';
+  PERIODS.slice(1).map(p=>p.start_day).forEach(mi=>{
+    if(mn < mi && mx > mi){
+      const x = X(mi);
+      dec += `<line x1="${x}" y1="${mt}" x2="${x}" y2="${H-mb}" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 4"/>`;
+    }
+  });
+  MONTHS.forEach((m,i)=>{
+    const s = PERIODS[i].start_day, e = PERIODS[i].end_day;
+    if(e >= mn && s <= mx){
+      const x = (X(Math.max(s,mn)) + X(Math.min(e,mx)))/2;
+      dec += `<text x="${x}" y="${H-7}" text-anchor="middle" font-size="10.5" fill="#6d93a8">${m}</text>`;
+    }
+  });
+  const dots = days.map(d=>`<circle cx="${X(d).toFixed(1)}" cy="${Y(byDay[d]).toFixed(1)}" r="3" fill="#ff8a3d" stroke="#0d2a3a" stroke-width="1.5"><title>${D.days[d]||''} — ${money(byDay[d])}</title></circle>`).join('');
+
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
+    <defs><linearGradient id="spG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a3d" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></linearGradient></defs>
+    <line x1="${ml}" y1="${H-mb}" x2="${W-ml}" y2="${H-mb}" stroke="rgba(255,255,255,.12)"/>
+    <path d="${area}" fill="url(#spG)"/>
+    <path d="${path}" fill="none" stroke="#ff8a3d" stroke-width="2.2" stroke-linejoin="round"/>
+    ${dots}${dec}
+  </svg>`;
+}
+
+function miniLine(c){
+  // نمودار خطی کوچک روند خرید همه ماه‌ها کنار نام مشتری
+  const vals = c.months;
+  const W=220, H=36, p=5;
+  const max = Math.max(...vals, 1);
+  const n = Math.max(vals.length, 2);
+  const X = i => p + i*(W-2*p)/(n-1);
+  const Y = v => H-p - (v/(max*1.1))*(H-2*p);
+  const pts = vals.map((v,i)=>[X(i), Y(v)]);
+  const d = pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+  const first = vals[0] || 0, last = vals[vals.length-1] || 0;
+  const prev = vals.length > 1 ? vals[vals.length-2] : 0;
+  let col = '#4cc9f0';
+  if(last > first && last >= prev) col = '#3ddc97';
+  else if(last < first && last <= prev) col = '#ff6b6b';
+  else if(last > first) col = '#ffd166';
+  const area = d + ` L${X(vals.length-1)},${H-p} L${X(0)},${H-p} Z`;
+  const dots = pts.map((q,i)=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.6" fill="${col}">
+    <title>${MONTHS[i]}: ${money(vals[i])}</title></circle>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}">
+    <path d="${area}" fill="${col}" opacity=".14"/>
+    <path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" class="draw-anim" style="--len:260"/>
+    ${dots}
+  </svg>`;
+}
+function trendBadge(c){
+  const a = c.months[0], z = c.months[c.months.length-1];
+  if(!a && !z) return '<span class="t-flat">◆ ثابت</span>';
+  if(!a) return '<span class="t-up">▲ جدید</span>';
+  const g = (z-a)/a*100;
+  if(Math.abs(g) < 1) return '<span class="t-flat">◆ ثابت</span>';
+  return g > 0 ? `<span class="t-up">▲ ${g.toFixed(0)}٪</span>` : `<span class="t-down">▼ ${Math.abs(g).toFixed(0)}٪</span>`;
+}
+
+function renderCustomers(){
+  const list = customersOf(VISITOR);
+  const box = $('custBody');
+  const who = VISITOR === 'all' ? '' : ' · کارشناس «' + VISITOR + '»';
+
+  if(CUSTOMER === 'all'){
+    const active = list.length - list.filter(c=>EXCL.has(c.code)).length;
+    $('cust-hint').textContent = 'همه ' + nf(list.length) + ' مشتری' + who +
+      ' با نمودار خطی روند خرید (' + MONTHS.join('→') + ') کنار نامشان؛ تیک هر مشتری = در گزارش، برداشتن تیک = حذف از کل داشبورد. برای جزئیات روی نام کلیک کنید';
+    box.innerHTML = `<div class="cgrid">${list.map(c=>{
+      const off = EXCL.has(c.code);
+      return `<div class="crow${off?' off':''}" data-code="${c.code}">
+        <label class="ckb" title="${off?'افزودن دوباره به گزارش':'حذف این مشتری از کل گزارش'}">
+          <input type="checkbox" ${off?'':'checked'}><i></i>
+        </label>
+        <div class="who"><div class="t" title="${c.name}">${c.name}</div>
+          <div class="s">${c.city} · ${c.visitor} · ${nf(c.invoices)} فاکتور</div></div>
+        <div class="mini">${miniLine(c)}</div>
+        <div class="tot">${money(c.total)}<small>${trendBadge(c)}</small></div>
+      </div>`;}).join('')}</div>`;
+    const grid = box.querySelector('.cgrid');
+    box.querySelectorAll('.ckb input').forEach(cb=>{
+      cb.addEventListener('change', ()=>{
+        const code = cb.closest('.crow').dataset.code;
+        const st = grid.scrollTop;
+        if(cb.checked) EXCL.delete(code); else EXCL.add(code);
+        _aggKey = '';
+        render();                              // کل داشبورد بدون مشتری حذف‌شده بازمحاسبه می‌شود
+        const g2 = document.querySelector('.cgrid');
+        if(g2) g2.scrollTop = st;
+      });
+    });
+    box.querySelectorAll('.crow').forEach(el=>{
+      el.onclick = e => {
+        if(e.target.closest('.ckb')) return;
+        CUSTOMER = el.dataset.code;
+        buildCustomerSelect();
+        renderCustomers();
+        renderPrintBox();
+        box.scrollIntoView({behavior:'smooth', block:'start'});
+      };
+    });
+    return;
+  }
+
+  const c = D.customers.find(x => x.code === CUSTOMER);
+  if(!c){ CUSTOMER = 'all'; buildCustomerSelect(); return renderCustomers(); }
+
+   $('cust-hint').textContent = 'جزئیات روند خرید «' + c.name + '»' + who + ' — بازه '+INTERVAL_LABEL;
+  const maxM = Math.max(...c.months, 1);
+  const stats = [
+    {k:'جمع خرید دوره', v:money(c.total)},
+    {k:'تعداد فاکتور', v:nf(c.invoices)},
+    {k:'میانگین هر فاکتور', v:money(c.total / c.invoices)},
+    {k:'تعداد واحد', v:nf(Math.round(c.units))},
+    {k:'اولین خرید', v:c.first},
+    {k:'آخرین خرید', v:c.last},
+  ];
+  const mrows = MONTHS.map((m,i)=>`
+    <div class="bar-row" style="grid-template-columns:96px 1fr 200px">
+      <div class="nm" title="${m}" style="white-space:normal">${m}</div>
+      <div class="bar-track" style="height:18px"><div class="bar-fill" style="--c:${M_COL[i%M_COL.length]};width:${(c.months[i]/maxM*100).toFixed(1)}%"></div></div>
+      <div class="pc" style="color:#eaf6fb">${c.months[i] ? money(c.months[i]) : '—'} · ${nf(c.inv_months[i])} فاکتور</div>
+    </div>`).join('');
+
+  const maxP = Math.max(...c.top.map(t=>t.units), 1);
+  const prods = c.top.map((t,i)=>`
+    <div class="li"><div class="rank">${i+1}</div>
+      <div class="body"><div class="t" title="${t.name}">${t.name}</div>
+        <div class="s">${money(t.net)}</div>
+        <div class="mini-track"><div class="mini-fill" style="width:${(t.units/maxP*100).toFixed(1)}%"></div></div></div>
+      <div class="v">${nf(Math.round(t.units))}<div class="s" style="text-align:left">واحد</div></div>
+    </div>`).join('');
+
+  const hist = c.history.slice().reverse().map(h=>`
+    <tr><td>${D.days[h[0]] || '—'}</td><td class="num">${nf(h[3])}</td>
+        <td class="num">${nf(Math.round(h[2]))}</td><td class="num">${money(h[1])}</td></tr>`).join('');
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <div class="hint" style="margin:0">جزئیات روند خرید «${c.name}»${who} — بازه ${INTERVAL_LABEL}</div>
+      <button class="btn-ghost" id="backToList">↩ بازگشت به لیست همه مشتریان</button>
+    </div>
+    <div class="strip" style="grid-template-columns:repeat(6,1fr);margin-bottom:16px">
+      ${stats.map(s=>`<div class="stat"><div class="k">${s.k}</div><div class="v">${s.v}</div></div>`).join('')}
+    </div>
+    <div class="two">
+      <div>
+        <div class="hint" style="margin-bottom:10px">روند ${INTERVAL_LABEL} خرید</div>
+        <div class="bars">${mrows}</div>
+        <div class="hint" style="margin:16px 0 6px">روند روزانه خرید (خط نارنجی = مبلغ خرید در هر روز)</div>
+        ${sparkline(c)}
+      </div>
+      <div>
+        <div class="hint" style="margin-bottom:10px">پرتکرارترین کالاهای این مشتری</div>
+        <div class="list">${prods}</div>
+      </div>
+    </div>
+    <div class="hint" style="margin:18px 0 0">تاریخچه فاکتورها (${nf(c.history.length)} فاکتور، جدیدترین اول)</div>
+    <div class="tscroll">
+      <table class="tbl">
+        <thead><tr><th>تاریخ</th><th>تعداد اقلام</th><th>تعداد واحد</th><th>مبلغ خرید</th></tr></thead>
+        <tbody>${hist}</tbody>
+      </table>
+    </div>`;
+
+  $('backToList').onclick = () => {
+    CUSTOMER = 'all';
+    buildCustomerSelect();
+    renderCustomers();
+    renderPrintBox();
+  };
+}
+
+/* ---------- render ---------- */
+function render(){
+  renderKpis(); renderStrip(); renderFunnel(); renderVisitors();
+  renderTrend(); renderRegionTrend(); renderCompare(); renderProducts(); renderDonut();
+  renderProvinces(); renderCities(); renderPareto(); renderRecency(); renderInsights();
+  renderCustomers(); renderActiveBox(); renderPrintBox(); renderExclBar();
+}
+
+function applyUrlParams(){
+  const p = new URLSearchParams(location.search);
+  const m = p.get('m'), v = p.get('v'), c = p.get('c');
+  if(m && (m === 'all' || MONTHS.includes(m))) SCOPE = m;
+  if(v && (v === 'all' || D.meta.visitors.includes(v))) VISITOR = v;
+  if(c && D.customers.some(x => x.code === c)) CUSTOMER = c;
+}
+
+applyUrlParams();
+renderMeta(); renderGuide(); buildFilters(); buildVisitorSelect(); buildCustomerSelect();
+buildCompareSelects(); renderCustLegend(); render();
+</script>
+</body>
+</html>

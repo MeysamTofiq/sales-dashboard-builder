@@ -4,6 +4,7 @@
 *.xlsm
 *.pdf
 *.html
+!template.html
 *.json
 dashboard_data.json
 
