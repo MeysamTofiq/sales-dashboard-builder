@@ -16,6 +16,14 @@ Actual updated application window before loading a sales workbook; no real sales
 
 ![محیط داشبوردساز فروش — Sales Dashboard Builder interface](docs/screenshots/main.png)
 
+### نمونهٔ گزارش خروجی | Sample dashboard report
+
+نمای گزارش با فیلترهای ۱۰روزه، شاخص‌های فروش، سهم کارشناسان و قیف ماندگاری مشتری. نام‌ها، مبالغ و سایر اعداد تجاری پیش از ثبت تصویر جایگزین و محو شده‌اند.
+
+The report shows ten-day filters, sales KPIs, sales by representative and the customer retention funnel. Names, amounts and other business figures were replaced and blurred before capture.
+
+![نمونهٔ گزارش فروش با اطلاعات محوشده | Anonymized sales dashboard](docs/screenshots/report.png)
+
 برنامه دسکتاپ فارسی و راست‌به‌چپ با PyQt5 برای تبدیل اکسل فروش به داشبورد HTML مستقل.
 
 ## اجرای نسخه آماده
