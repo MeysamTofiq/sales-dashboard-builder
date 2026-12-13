@@ -24,6 +24,32 @@ The report shows ten-day filters, sales KPIs, sales by representative and the cu
 
 ![نمونهٔ گزارش فروش با اطلاعات محوشده | Anonymized sales dashboard](docs/screenshots/report.png)
 
+#### روند فروش ۱۰روزه و محصولات پرفروش | Ten-day sales trends and top products
+
+![مقایسهٔ فروش و تعداد واحدها در هر بازه | Sales and units by period](docs/screenshots/report-trends.png)
+
+#### روند منطقه‌ای و مقایسهٔ کارشناسان | Regional trends and sales rep comparison
+
+![نمودار فروش مناطق و مقایسهٔ دو کارشناس | Regional sales and two representatives compared](docs/screenshots/report-regions.png)
+
+#### روند خرید مشتریان | Customer purchase trends
+
+![نمونهٔ نمودارهای خرید مشتریان در بازه‌های ۱۰روزه | Sample customer purchase charts by ten-day period](docs/screenshots/report-customers.png)
+
+#### ترکیب فروش، پوشش جغرافیایی و تحلیل پارتو | Sales mix, geographic coverage and Pareto analysis
+
+![گروه‌های کالا، استان‌ها، شهرستان‌ها، منحنی پارتو و تازگی خرید | Product groups, provinces, cities, Pareto curve and purchase recency](docs/screenshots/report-mix.png)
+
+#### تحلیل و بینش‌های بازاریابی | Marketing insights
+
+![یافته‌های بازاریابی و اقدامات پیشنهادی | Marketing findings and suggested actions](docs/screenshots/report-insights.png)
+
+#### راهنمای شاخص‌ها | KPI guide
+
+![تعریف شاخص‌ها و روش محاسبه | Metric definitions and calculations](docs/screenshots/report-guide.png)
+
+## معرفی برنامه | About the app
+
 برنامه دسکتاپ فارسی و راست‌به‌چپ با PyQt5 برای تبدیل اکسل فروش به داشبورد HTML مستقل.
 
 ## اجرای نسخه آماده
