@@ -76,10 +76,63 @@ class EngineTests(unittest.TestCase):
     def test_ten_day_leap_year_and_multiple_years(self):
         prep = self.dated_frame(['1403/12/30', '1404/12/29', '1405/01/01'])
         data = engine.build_dashboard(prep, prep.months, {'report_interval': 'ten_day'})
-        self.assertEqual(len(data['monthly']), 9)
-        self.assertEqual([p['end'] for p in data['meta']['periods']][2::3],
-                         ['1403/12/30', '1404/12/29', '1405/01/31'])
+        self.assertEqual(len(data['monthly']), 5)
+        self.assertEqual([p['end'] for p in data['meta']['periods']],
+                         ['1403/12/30', '1404/12/10', '1404/12/20', '1404/12/29', '1405/01/01'])
         self.assertEqual(sum(row['invoices'] for row in data['monthly']), 3)
+
+    def test_ten_day_partial_month_and_cross_month_coverage(self):
+        for dates, expected in [
+            (['1405/07/01', '1405/07/20'],
+             [('1405/07/01', '1405/07/10'), ('1405/07/11', '1405/07/20')]),
+            (['1405/07/10', '1405/08/20'],
+             [('1405/07/10', '1405/07/10'), ('1405/07/11', '1405/07/20'),
+              ('1405/07/21', '1405/07/30'), ('1405/08/01', '1405/08/10'),
+              ('1405/08/11', '1405/08/20')]),
+            (['1405/07/15', '1405/07/18'], [('1405/07/15', '1405/07/18')]),
+            (['1405/01/31'], [('1405/01/31', '1405/01/31')]),
+            (['1403/12/25', '1404/01/05'],
+             [('1403/12/25', '1403/12/30'), ('1404/01/01', '1404/01/05')]),
+        ]:
+            with self.subTest(dates=dates):
+                prep = self.dated_frame(dates)
+                data = engine.build_dashboard(prep, prep.months, {'report_interval': 'ten_day'})
+                periods = data['meta']['periods']
+                self.assertEqual([(p['start'], p['end']) for p in periods], expected)
+                self.assertEqual(sum(r['invoices'] for r in data['monthly']), len(dates))
+                self.assertAlmostEqual(sum(r['net'] for r in data['monthly']),
+                                       data['scopes']['all::all']['net'])
+                self.assertEqual(data['days'][1], dates[0])
+                self.assertEqual(data['days'][-1], dates[-1])
+                self.assertEqual(len(data['customers'][0]['months']), len(expected))
+                json.dumps(data, allow_nan=False)
+
+    def test_ten_day_preserves_internal_empty_period_and_selected_months(self):
+        prep = self.dated_frame(['1405/07/05', '1405/07/25', '1405/08/15', '1405/09/05'])
+        data = engine.build_dashboard(prep, [prep.months[0]], {'report_interval': 'ten_day'})
+        self.assertEqual([r['invoices'] for r in data['monthly']], [1, 0, 1])
+        self.assertEqual(data['meta']['periods'][0]['start'], '1405/07/05')
+        self.assertEqual(data['meta']['periods'][-1]['end'], '1405/07/25')
+        skipped = engine.build_dashboard(prep, [prep.months[0], prep.months[2]],
+                                         {'report_interval': 'ten_day'})
+        self.assertFalse(any('/08/' in p['start'] for p in skipped['meta']['periods']))
+        self.assertEqual(skipped['scopes']['all::all']['invoices'], 3)
+
+    def test_months_derived_from_dates_without_month_column(self):
+        frame = sample_frame().iloc[:3].drop(columns='Month').copy()
+        frame['Date'] = ['۱۴۰۵/۰۸/۲۰', '1405/07/10', '2026-10-03']
+        mapping = engine.detect_columns(list(frame.columns))
+        self.assertIsNone(mapping['month'])
+        prep = engine.prepare(frame, mapping, {'currency': 'toman'})
+        self.assertEqual(prep.months, ['مهر', 'آبان'])
+        self.assertTrue(prep.df['date_matches_month'].all())
+        for interval, invoices in [('monthly', [2, 1]), ('ten_day', [1, 1, 0, 0, 1])]:
+            data = engine.build_dashboard(prep, prep.months, {'report_interval': interval})
+            self.assertEqual([r['invoices'] for r in data['monthly']], invoices)
+        for bad in ('', '1405/07/31', 'مهر 15'):
+            frame.loc[frame.index[0], 'Date'] = bad
+            with self.subTest(date=bad), self.assertRaisesRegex(ValueError, 'بدون ستون ماه'):
+                engine.prepare(frame, mapping)
 
     def test_excluded_visitor_does_not_remove_empty_month_periods(self):
         frame = sample_frame().iloc[:2].copy()
@@ -99,8 +152,14 @@ class EngineTests(unittest.TestCase):
             with self.subTest(interval=interval), self.assertRaisesRegex(ValueError, 'تاریخ معتبر'):
                 engine.build_dashboard(missing, missing.months, {'report_interval': interval})
         for bad in ('', '1405/07/31', '1405/01/32'):
-            prep = self.dated_frame(['1405/01/01', bad])
             with self.subTest(date=bad), self.assertRaises(ValueError):
+                prep = self.dated_frame(['1405/01/01', bad])
+                engine.build_dashboard(prep, prep.months, {'report_interval': 'ten_day'})
+            frame = sample_frame().iloc[:2].copy()
+            frame['Month'] = 'فروردین'
+            frame['Date'] = ['1405/01/01', bad]
+            prep = engine.prepare(frame, dict(MAPPING, date='Date'))
+            with self.subTest(mapped_month_date=bad), self.assertRaisesRegex(ValueError, 'تاریخ معتبر'):
                 engine.build_dashboard(prep, prep.months, {'report_interval': 'ten_day'})
         frame = sample_frame().iloc[:1].copy()
         frame['Date'] = '1405/02/01'
@@ -290,6 +349,37 @@ class DesktopTests(unittest.TestCase):
                 data = payload(out)
                 self.assertEqual(data['meta']['report_interval'], interval)
                 self.assertEqual(data['scopes']['all::all']['invoices'], 3)
+            win.close()
+
+    def test_desktop_date_only_excel_partial_two_month_flow(self):
+        with tempfile.TemporaryDirectory() as folder:
+            frame = sample_frame().iloc[:2].drop(columns='Month').copy()
+            frame['Date'] = ['1405/07/10', '1405/08/20']
+            src = Path(folder) / 'date-only.xlsx'
+            frame.to_excel(src, index=False)
+            win = desktop.MainWindow()
+            errors = []
+            win._error = errors.append
+            win.open_after.setChecked(False)
+            win.open_file(str(src))
+            self.wait_for_worker(win)
+            self.assertIsNone(win.mapping_rows['month'].value())
+            win._mapping_next()
+            self.wait_for_worker(win)
+            self.assertEqual(win.stack.currentIndex(), 2, win.error_banner.text())
+            self.assertEqual(win.prepared.months, ['مهر', 'آبان'])
+            win._months_next()
+            for interval, count in [('monthly', 2), ('ten_day', 5)]:
+                win.interval_combo.setCurrentIndex(win.interval_combo.findData(interval))
+                out = Path(folder) / f'{interval}.html'
+                win.out_edit.setText(str(out))
+                win._generate()
+                self.wait_for_worker(win)
+                self.assertTrue(out.is_file(), errors)
+                data = payload(out)
+                self.assertEqual(len(data['meta']['periods']), count)
+                self.assertEqual(data['scopes']['all::all']['invoices'], 2)
+            self.assertEqual(errors, [])
             win.close()
 
     def test_mapping_fits_small_window(self):

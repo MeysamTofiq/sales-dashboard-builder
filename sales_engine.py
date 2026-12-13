@@ -63,10 +63,10 @@ FIELD_DEFS = [
      'مبلغ کل ردیف یا قیمت واحد؛ نوع آن را در تنظیمات مشخص کنید'),
     ('units', 'تعداد', True,
      'تعداد واحد فروخته‌شده در هر ردیف'),
-    ('month', 'ماه', True,
-     'ماه دوره؛ اگر ستون تاریخ دارید می‌توانید خالی بگذارید'),
+    ('month', 'ماه (اختیاری با وجود تاریخ)', False,
+     'بدون ستون ماه، نام و ترتیب ماه‌های شمسی از تاریخ فاکتور استخراج می‌شود'),
     ('date', 'تاریخ (اختیاری)', False,
-     'برای روند روزانه/هفتگی و ترتیب دقیق ماه‌ها'),
+     'بدون ستون ماه الزامی است؛ برای گزارش هفتگی و ۱۰روزه تاریخ کامل لازم است'),
     ('discount', 'تخفیف (اختیاری)', False,
      'مبلغ تخفیف هر ردیف؛ اگر نباشد صفر در نظر گرفته می‌شود'),
     ('city', 'شهرستان (اختیاری)', False,
@@ -365,18 +365,21 @@ def date_label(value: date) -> str:
 
 def calendar_periods(df: pd.DataFrame, interval: str,
                      month_dates: list[date]) -> tuple[pd.DataFrame, list[dict], list[str]]:
-    """Keep calendar boundaries and empty periods; never infer dates from month totals."""
+    """Keep calendar buckets; clip ten-day coverage to the source date span."""
     if df['calendar_date'].isna().any():
         raise ValueError('برای بازه هفتگی یا ۱۰روزه، همه ردیف‌های انتخابی باید تاریخ معتبر شامل سال، ماه و روز داشته باشند. ستون تاریخ را نگاشت و اصلاح کنید یا بازه ماهانه را انتخاب کنید.')
     if not df['date_matches_month'].all():
         raise ValueError('ماه بعضی ردیف‌ها با تاریخ فاکتور مطابقت ندارد؛ پیش از ساخت گزارش هفتگی یا ۱۰روزه، نگاشت ماه و تاریخ را اصلاح کنید.')
     selected_months = sorted({(p.year, p.month) for p in
                               (jdatetime.date.fromgregorian(date=d) for d in month_dates)})
+    coverage_start, coverage_end = min(month_dates), max(month_dates)
     ranges = []
     for year, month in selected_months:
         start = jdatetime.date(year, month, 1).togregorian()
         next_year, next_month = (year + 1, 1) if month == 12 else (year, month + 1)
         end = jdatetime.date(next_year, next_month, 1).togregorian() - timedelta(days=1)
+        if interval == 'ten_day':
+            start, end = max(start, coverage_start), min(end, coverage_end)
         ranges.append((start, end))
     origin = ranges[0][0]
     selected_days = {start + timedelta(days=i) for start, end in ranges
@@ -387,10 +390,13 @@ def calendar_periods(df: pd.DataFrame, interval: str,
             start = value - timedelta(days=(value.weekday() - 5) % 7)
             bounds.add((start, start + timedelta(days=6)))
     else:
-        for start, end in ranges:
-            bounds.update((start + timedelta(days=offset), min(start + timedelta(days=offset + 9), end))
-                          for offset in (0, 10))
-            bounds.add((start + timedelta(days=20), end))
+        for (year, month), (range_start, range_end) in zip(selected_months, ranges):
+            month_start = jdatetime.date(year, month, 1).togregorian()
+            for offset in (0, 10, 20):
+                start = max(month_start + timedelta(days=offset), range_start)
+                end = min(month_start + timedelta(days=offset + 9), range_end) if offset < 20 else range_end
+                if start <= end:
+                    bounds.add((start, end))
     periods, lookup = [], {}
     for index, (start, end) in enumerate(sorted(bounds)):
         label = f'{date_label(start)} تا {date_label(end)}'
@@ -483,6 +489,8 @@ def prepare(df_raw: pd.DataFrame, mapping: dict[str, str | None],
         raw_month_labels = [normalize_month(x) for x in df_raw[month_col]]
     elif not has_dates:
         raise ValueError('برای تشخیص دوره باید ستون «ماه» یا «تاریخ» را نگاشت کنید.')
+    if not month_col and any(calendar_date(p) is None for p in parsed_dates):
+        raise ValueError('بدون ستون ماه، همه ردیف‌ها باید تاریخ معتبر شامل سال، ماه و روز داشته باشند تا ماه شمسی تشخیص داده شود.')
 
     # اگر ستون ماه خالی است، از تاریخ استخراج کن
     derived_months = [p.month if p else None for p in parsed_dates] if has_dates else []
@@ -1123,6 +1131,7 @@ def build_dashboard(prepared: Prepared, months_order: list[str],
     note += f' بازه گزارش: {interval_label}.'
     if interval != 'monthly':
         note += (' هفته از شنبه تا جمعه است؛ بازه‌های ۱۰روزه، روزهای ۱–۱۰، ۱۱–۲۰ و ۲۱ تا پایان ماه‌اند.'
+                 ' در گزارش ۱۰روزه فقط فاصله اولین تا آخرین تاریخ داده ماه‌های انتخاب‌شده پوشش داده می‌شود؛ بازه ابتدا و انتها ممکن است ناقص باشند.'
                  ' فقط داده ماه‌های انتخاب‌شده محاسبه می‌شود؛ هفته‌های مرزی ممکن است پوشش ناقص داشته باشند.'
                  ' صفر در یک بازه یعنی تراکنشی در فایل دیده نشده است، نه اثبات نبود تقاضا.'
                  ' مقایسه درصدی خام، تفاوت طول بازه و تعداد روزهای کاری را تعدیل نمی‌کند.'

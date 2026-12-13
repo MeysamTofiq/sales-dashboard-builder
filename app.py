@@ -30,7 +30,7 @@ from app_theme import (
 from app_widgets import BusyOverlay, DropZone, MappingRow, MonthRow, StepItem, badge
 
 APP_NAME = 'داشبوردساز فروش — نسخه ۲'
-APP_VERSION = '۲.۰'
+APP_VERSION = '۲.۱'
 M_COL = ['#2ec4b6', '#4cc9f0', '#ff8a3d', '#ffd166', '#9d8cff', '#3ddc97',
          '#ff6b9d', '#8fb2c6', '#f4a261', '#90be6d', '#b388eb', '#48cae4']
 
@@ -631,7 +631,7 @@ class MainWindow(QMainWindow):
         col.setSpacing(1)
         t = QLabel('ترتیب و دوره گزارش را تعیین کنید')
         t.setStyleSheet('font-size: 14px; font-weight: 800;')
-        s = QLabel('ماه‌ها به ترتیب زمانی مرتب شده‌اند. با فلش‌ها جابه‌جا کنید و ماه‌های خارج از گزارش را بردارید.')
+        s = QLabel('ماه‌های شمسی از تاریخ فاکتورها تشخیص داده می‌شوند؛ ستون ماه الزامی نیست. با فلش‌ها جابه‌جا کنید و ماه‌های خارج از گزارش را بردارید.')
         s.setStyleSheet(f'color: {MUT}; font-size: 11px;')
         s.setWordWrap(True)
         col.addWidget(t)
@@ -754,10 +754,10 @@ class MainWindow(QMainWindow):
         self.interval_combo = QComboBox()
         self.interval_combo.addItem('ماهانه', 'monthly')
         self.interval_combo.addItem('هفتگی (شنبه تا جمعه)', 'weekly')
-        self.interval_combo.addItem('۱۰روزه (۱–۱۰، ۱۱–۲۰، ۲۱ تا پایان ماه)', 'ten_day')
+        self.interval_combo.addItem('۱۰روزه (دهه‌های شمسی در محدوده تاریخ فایل)', 'ten_day')
         interval_row.addWidget(self.interval_combo, 1)
         ol.addLayout(interval_row)
-        interval_hint = QLabel('هفتگی و ۱۰روزه به تاریخ معتبر همه فاکتورها نیاز دارند. فقط ماه‌های انتخاب‌شده در گزارش محاسبه می‌شوند؛ بازه‌های بدون تراکنش نیز نمایش داده می‌شوند.')
+        interval_hint = QLabel('هفتگی و ۱۰روزه به تاریخ معتبر همه فاکتورها نیاز دارند. در حالت ۱۰روزه، دهه‌ها فقط بین اولین و آخرین تاریخ ماه‌های انتخاب‌شده ساخته می‌شوند؛ بازه‌های خالی داخل این محدوده حفظ می‌شوند.')
         interval_hint.setWordWrap(True)
         interval_hint.setStyleSheet(f'color: {MUT}; font-size: 10.8px;')
         ol.addWidget(interval_hint)
@@ -1160,7 +1160,8 @@ class MainWindow(QMainWindow):
         self.sum_months.setText(f'{len(sel)} ماه')
         self.sum_visitors.setText(f'{eff["visitor"].nunique():,} نفر')
         self.sum_customers.setText(f'{eff["customer_code"].nunique():,} نفر')
-        span = self.prepared.date_span
+        dates = eff['calendar_date'].dropna()
+        span = (se.date_label(min(dates)), se.date_label(max(dates))) if len(dates) else None
         self.sum_span.setText(f'{span[0]} تا {span[1]}' if span else 'بدون ستون تاریخ')
         # خلاصه صفحه ساخت هم به‌روز شود
         if hasattr(self, 'gen_rows'):
@@ -1401,12 +1402,14 @@ class MainWindow(QMainWindow):
             '<div style="line-height:1.9; text-align:right">'
             '<b>۱.</b> فایل اکسل فروش را انتخاب یا رها کنید.<br>'
             '<b>۲.</b> شیت موردنظر را انتخاب و ستون‌های ضروری را نگاشت کنید. '
+            'بدون ستون ماه، ماه‌های شمسی از تاریخ معتبر فاکتورها استخراج می‌شوند. '
             'ستون‌های «تاریخ»، «تخفیف»، «شهرستان»، «استان» و «گروه کالا» دقت تحلیل را بالا می‌برند.<br>'
             '<b>۳.</b> اگر مبلغ فایل «قیمت واحد» است، گزینه «قیمت واحد × تعداد» را انتخاب کنید. '
             'اگر مبالغ ریالی‌اند، تبدیل خودکار به تومان فعال بماند.<br>'
             '<b>۴.</b> ترتیب ماه‌ها را بررسی کنید و ماه‌های خارج از گزارش را بردارید.<br>'
             '<b>۵.</b> در صفحه ساخت بازه ماهانه، هفتگی یا ۱۰روزه را انتخاب کنید. '
             'برای هفتگی و ۱۰روزه، تاریخ معتبر شامل سال، ماه و روز لازم است. '
+            'بازه‌های ۱۰روزه فقط داخل محدوده تاریخ داده ساخته می‌شوند؛ ابتدا و انتهای گزارش می‌تواند بخشی از ماه باشد. '
             '«ساخت داشبورد» را بزنید. فایل HTML مستقل ساخته می‌شود و بدون اینترنت باز می‌شود.'
             '</div>')
 
