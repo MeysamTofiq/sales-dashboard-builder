@@ -1,5 +1,13 @@
 # داشبوردساز فروش
 
+**[دموی تعاملی فروش | Try the live dashboard](https://meysamtofiq.github.io/MeysamTofiq/sales.html)**
+
+در فهرست «کارشناس» یک نفر را انتخاب کنید تا سهم او از فروش شش ماه را ببینید. هر ۴۷۲ فاکتور این نمونه ساختگی است.
+
+Choose a sales representative to filter six months of sales. The demo uses 472 synthetic invoices and runs in your browser.
+
+![فیلتر گزارش بر اساس کارشناس | Filter by sales representative](https://meysamtofiq.github.io/MeysamTofiq/filters.gif)
+
 ## نسخهٔ ۲٫۱ | Sales Dashboard Builder v2.1
 
 [دانلود نسخهٔ ویندوز | Download for Windows](https://github.com/MeysamTofiq/sales-dashboard-builder/releases/download/v2.1/SalesDashboard-v2.1.exe) · [سورس ۲٫۰ | v2.0 source](https://github.com/MeysamTofiq/sales-dashboard-builder/tree/v2.0) · [نسخهٔ ۱٫۰ | v1.0 release](https://github.com/MeysamTofiq/sales-dashboard-builder/releases/tag/v1.0)
